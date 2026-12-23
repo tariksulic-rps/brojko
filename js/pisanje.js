@@ -30,7 +30,7 @@ const Pisanje=(()=>{
   let i=0,k=0,vuce=false,demo=0,kraj=false,zad=null;
   const stavi=(p,u)=>{const t=pot[p].t,a=t[u],b=t[Math.min(u+3,t.length-1)],z=t[Math.max(0,u-3)],ug=Math.atan2(b[1]-z[1],b[0]-z[0])*180/Math.PI+90;buba.setAttribute("transform",`translate(${a[0]} ${a[1]}) rotate(${ug})`)};
   const boji=()=>{puni.forEach((p,q)=>{const f=q<i?1:q>i?0:k/(pot[q].t.length-1);p.setAttribute("stroke-dasharray",f>0?`${f*duz[q]} 9999`:"0 9999")})};
-  function pokazi(){cancelAnimationFrame(demo);const t0=performance.now(),p0=i,L=pot[p0].t.length-1;const kor=t=>{const f=Math.min(1,(t-t0)/1300);stavi(p0,Math.round(f*L));if(f<1&&!vuce&&s.isConnected)demo=requestAnimationFrame(kor);else if(!vuce)setTimeout(()=>{if(!vuce&&!kraj)stavi(i,k)},220)};demo=requestAnimationFrame(kor)}
+  function pokazi(){cancelAnimationFrame(demo);const t0=performance.now(),p0=i,L=pot[p0].t.length-1;const kor=t=>{const f=Math.max(0,Math.min(1,(t-t0)/1300));stavi(p0,Math.round(f*L));if(f<1&&!vuce&&s.isConnected)demo=requestAnimationFrame(kor);else if(!vuce)setTimeout(()=>{if(!vuce&&!kraj)stavi(i,k)},220)};demo=requestAnimationFrame(kor)}
   function dalje(q){const t=pot[i].t;let m=false,g=0;while(k<t.length-1&&dist(t[k+1],q)<40&&g++<14){k++;m=true}
    if(m){stavi(i,k);boji();if(k%14===0)Zvuk.sfx("hop")}
    if(k>=t.length-2){i++;k=0;boji();if(i>=pot.length){kraj=true;vuce=false;buba.style.display="none";s.classList.add("gotov");gotovo&&gotovo();return}Zvuk.sfx("pop");stavi(i,0);vuce=false}}

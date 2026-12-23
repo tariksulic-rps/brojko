@@ -111,6 +111,8 @@ const KUCA={
  zvjezdarnica:{ime:"Teleskop",c:14,x:880,y:120,s:`<path d="M40 100L14 176M40 100L66 176M40 100V176" stroke-width="7" transform="translate(-6 150)"/><g transform="translate(-6 150) rotate(-32 40 92)"><rect x="-18" y="76" width="96" height="30" rx="8" fill="#7a4fd0"/><rect x="66" y="70" width="22" height="42" rx="6" fill="#ffc93c"/><rect x="-34" y="82" width="20" height="18" rx="5" fill="#ffc93c"/></g>`}
 };
 delete KUCA.zvjezdarnica; KUCA.lopta=KUCA.bicikl; delete KUCA.bicikl;
+// pozicije kad je ekran uspravan (scena 640x900)
+const KUCA_U={tepih:[170,770],slikaz:[236,118],lampa:[168,410],sat:[410,112],biljka:[540,690],fotelja:[14,496],polica:[430,262],sto:[456,520],medo:[66,704],lampice:[12,34],lopta:[150,806]};
 
 /* ---------- IKONE ---------- */
 const IK={
@@ -149,10 +151,12 @@ const kruna=()=>svg("0 0 64 48",sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L5
 function desetka(n,k="jabuka",cls=""){let s="";for(let i=0;i<10;i++){const x=4+(i%5)*40,y=4+(i/5|0)*40;s+=`<rect x="${x}" y="${y}" width="38" height="38" rx="7" fill="#fff" stroke-width="2.500"/>`+(i<n?`<g transform="translate(${x+5} ${y+5}) scale(.44)" class="u" style="animation-delay:${i*50}ms">${OBJ[k]}</g>`:"")}return svg("0 0 206 86",sg(s),"dtab "+cls)}
 // Broj kao slika: do 20 tablice, preko 20 kule od po deset kockica
 function kolicina(n,k="jabuka",kule){
- if(kule);else if(n<=10)return `<div class="kol">${desetka(n,k)}</div>`;
- else if(n<=20)return `<div class="kol">${desetka(10,k)}${desetka(n-10,k)}</div>`;
- const d=n/10|0,j=n%10,c=bojaBroja(d);let s="",x=4;
+ const o=(c,h)=>`<div class="mj"><div class="kol ${c}">${h}</div></div>`;
+ if(!kule&&n<=10)return o("k1",desetka(n,k));
+ if(!kule&&n<=20)return o("k2",desetka(10,k)+desetka(n-10,k));
+ const d=n/10|0,j=n%10;let s="",x=4;
  const stub=(h,col)=>{let q="";for(let i=0;i<h;i++)q+=`<rect x="${x}" y="${164-i*17}" width="17" height="17" rx="3" fill="${col}" stroke-width="2"/>`;x+=22;return q};
- for(let i=0;i<d;i++){if(i===5)x+=8;s+=stub(10,BOJE[i%7])}if(j){x+=14;s+=stub(j,"#ffc93c")}
- return `<div class="kol">${svg(`0 0 ${x} 186`,sg(s),"kule")}</div>`;
+ for(let i=0;i<d;i++){if(i===5)x+=8;s+=stub(10,BOJE[i%7])}if(j){if(d)x+=14;s+=stub(j,"#ffc93c")}
+ const v=d?11:182-j*17-1,h=d?172:j*17+4; // sami "jedinci" se crtaju bez praznine iznad
+ return o("kk",svg(`0 ${v-2} ${x-1} ${h+3}`,sg(s),"kule",`style="--a:${((x-1)/(h+3)).toFixed(3)};--h:${((h+3)/175).toFixed(3)}"`));
 }

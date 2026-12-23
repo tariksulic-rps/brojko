@@ -1,6 +1,6 @@
 # Brojko
 
-Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Radi na tabletu, telefonu i računaru, i bez interneta nakon prvog otvaranja.
+Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilagodi se svakom ekranu (tablet, telefon, računar, uspravno i položeno) i radi bez interneta nakon prvog otvaranja.
 
 **Otvori:** https://tariksulic-rps.github.io/brojko/
 
@@ -18,7 +18,7 @@ Na tabletu otvori link u Chromeu i izaberi meni ⋮ > *Dodaj na početni ekran* 
 Napredak se sprema samo na uređaju na kojem se igra. Za prenos na drugi uređaj koristi *Sigurnosna kopija*.
 
 ## Glasovi
-Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), a snimci su u folderu `a`.
+Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), a snimke su u folderu `a`.
 
 - **ElevenLabs, sve odjednom:** `pip install requests`, pa `python glasovi.py eleven TVOJ_API_KLJUC`
 - **Ručno:** otvori `glasovi.html` (Za roditelje > Glasovi) i prevuci mp3 fajlove
@@ -32,6 +32,7 @@ Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), 
 | `js/svijet.js` | mape četiri svijeta |
 | `js/pisanje.js` | pisanje prstom i prepoznavanje cifara |
 | `js/igre.js` | sve igre i računanje |
+| `css/stil.css` | izgled; dio RASPORED određuje veličine za sve ekrane |
 | `js/app.js` | profili, lekcije, kućica, roditelji |
 | `js/zvuk.js` | glasovi, zvučni efekti, muzika |
 

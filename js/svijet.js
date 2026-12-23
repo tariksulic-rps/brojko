@@ -14,49 +14,64 @@ const Svijet=(()=>{
  const P=(k,x,y,s,cls="")=>`<g class="${cls}"><g transform="translate(${x} ${y}) scale(${s})">${OBJ[k]}</g></g>`;
  function staza(p,c1,c2){let d=`M${p[0][0]-260} ${p[0][1]+60}`;const q=[[p[0][0]-260,p[0][1]+60],...p.map(([x,y])=>[x,y+34])];for(let i=1;i<q.length;i++){const m=(q[i-1][0]+q[i][0])/2;d+=`C${m} ${q[i-1][1]} ${m} ${q[i][1]} ${q[i][0]} ${q[i][1]}`}return `<path d="${d}" stroke="${c1}" stroke-width="50"/><path d="${d}" stroke="${c2}" stroke-width="38"/><path d="${d}" stroke="#fff" stroke-width="4" stroke-dasharray="4 20" opacity=".8"/>`}
  const poz=[
- (r,p)=>`<rect width="1400" height="800" fill="#cdeffd" stroke="none"/><circle class="okr1" cx="1180" cy="170" r="92" fill="none" stroke="#ffd166" stroke-width="16" stroke-dasharray="16 32"/><circle cx="1180" cy="170" r="62" fill="#ffc93c"/>${obl(250,190,1.300)}${obl(640,150,1)}${obl(960,230,.9)}
+ (r,S)=>`<rect width="1400" height="800" fill="#cdeffd" stroke="none"/><circle class="okr1" cx="1180" cy="170" r="92" fill="none" stroke="#ffd166" stroke-width="16" stroke-dasharray="16 32"/><circle cx="1180" cy="170" r="62" fill="#ffc93c"/>${obl(250,190,1.300)}${obl(640,150,1)}${obl(960,230,.9)}
   <path d="M-20 420C160 300 330 330 520 400C720 300 900 310 1080 390C1200 330 1330 340 1420 390V820H-20Z" fill="#a8dd90" stroke="none"/>
   ${[60,150,300,560,640,800,1010,1110,1290,1370].map((x,i)=>i%3?jela(x,400+(i%2)*16,.8,i%2?"#3fae74":"#4dba80"):drvo(x,410,.8,"#7ccc6c")).join("")}
-  <path d="M-20 480C220 400 420 440 700 440C980 440 1180 390 1420 450V820H-20Z" fill="#86cf6c" stroke="none"/>${staza(p,"#c99a62","#efd3a0")}
+  <path d="M-20 480C220 400 420 440 700 440C980 440 1180 390 1420 450V820H-20Z" fill="#86cf6c" stroke="none"/>${S}
   ${drvo(60,560,1.200)}${jela(1330,520,1.250)}${jela(570,400,.7)}${drvo(1050,420,.75,"#6cc45c")}
   <path d="M-20 700C300 640 700 730 1420 660V820H-20Z" fill="#6bbd55" stroke="none"/>
   ${Array.from({length:26},()=>{const x=r()*1400,y=520+r()*250;return `<path d="M${x} ${y}q-3 -16 -10 -20M${x} ${y}q0 -18 2 -26M${x} ${y}q4 -14 12 -18" stroke="#3f9a4a" stroke-width="4"/>`}).join("")}
   ${P("cvijet",330,610,.8)}${P("cvijet",820,640,.9)}${P("gljiva",560,650,.8)}${P("gljiva",1050,620,.7)}${P("zir",120,690,.7)}${P("leptir",420,300,.9,"plv1")}${P("leptir",1010,280,.7,"plv1")}${P("ptica",600,262,.8,"plv1")}${P("bubamara",1260,650,.6)}${P("jagoda",730,690,.7)}`,
- (r,p)=>`<rect width="1400" height="800" fill="#bfe8ff" stroke="none"/><circle cx="180" cy="190" r="58" fill="#ffc93c"/>${obl(420,180,1.200)}${obl(860,150,1.400)}${obl(1230,220,1)}
+ (r,S)=>`<rect width="1400" height="800" fill="#bfe8ff" stroke="none"/><circle cx="180" cy="190" r="58" fill="#ffc93c"/>${obl(420,180,1.200)}${obl(860,150,1.400)}${obl(1230,220,1)}
   <path d="M-20 400C200 330 420 340 640 390C860 330 1140 330 1420 400V820H-20Z" fill="#d8e67c" stroke="none"/>
   <g transform="translate(990 250)"><path d="M0 60L70 10L140 60V150H0Z" fill="#f2564d"/><path d="M-12 66L70 4L152 66" stroke-width="9"/><path d="M42 150V92H98V150Z" fill="#fff"/><path d="M42 92L98 150M98 92L42 150"/><circle cx="70" cy="56" r="13" fill="#fff"/></g>
   <g transform="translate(300 250)"><path d="M-26 140L-16 30H16L26 140Z" fill="#fff"/><path d="M-20 30L0 4L20 30Z" fill="#f2564d"/><rect x="-9" y="106" width="18" height="34" rx="8" fill="#8a5a3b"/><g class="okr1">${[0,90,180,270].map(a=>`<path d="M0 30L10 -48H-12Z" fill="#ffc93c" transform="rotate(${a} 0 30)"/>`).join("")}<circle cx="0" cy="30" r="78" stroke="none" fill="none"/></g></g>
   <path d="M-20 450C260 390 520 430 760 420C1020 410 1200 400 1420 440V820H-20Z" fill="#a9d65e" stroke="none"/>
-  ${Array.from({length:9},(_,i)=>`<path d="M${480+i*52} 372V424" stroke="#a5714a" stroke-width="9"/>`).join("")}<path d="M466 386H910M466 408H910" stroke="#a5714a" stroke-width="8"/>${staza(p,"#cda04f","#ffe6a3")}
+  ${Array.from({length:9},(_,i)=>`<path d="M${480+i*52} 372V424" stroke="#a5714a" stroke-width="9"/>`).join("")}<path d="M466 386H910M466 408H910" stroke="#a5714a" stroke-width="8"/>${S}
   <path d="M-20 710C300 650 760 740 1420 670V820H-20Z" fill="#8cc647" stroke="none"/>
   ${Array.from({length:40},()=>{const x=r()*1400,y=500+r()*280;return `<g transform="translate(${x} ${y})"><circle r="6" fill="${["#fff","#f15bb5","#7a4fd0","#fff"][r()*4|0]}" stroke-width="2"/><circle r="2" fill="#ffc93c" stroke="none"/></g>`}).join("")}
   ${P("patka",70,650,1)}${P("pile",150,670,.75)}${P("pile",215,676,.65)}${P("patka",1290,600,.9)}${P("leptir",690,310,.9,"plv1")}${P("leptir",120,370,.7,"plv1")}${P("mrkva",520,680,.7)}${P("mrkva",580,690,.7)}${P("bubamara",900,670,.6)}${P("jagoda",1110,670,.7)}`,
- (r,p)=>`<rect width="1400" height="800" fill="#d7ecff" stroke="none"/><circle cx="1200" cy="160" r="54" fill="#fff3c4"/>${obl(300,150,1.200)}${obl(780,130,1)}
+ (r,S)=>`<rect width="1400" height="800" fill="#d7ecff" stroke="none"/><circle cx="1200" cy="160" r="54" fill="#fff3c4"/>${obl(300,150,1.200)}${obl(780,130,1)}
   <path d="M-40 470L170 190L330 360L540 130L760 380L960 170L1160 390L1290 260L1460 460V820H-40Z" fill="#8fb4da"/><path d="M170 190L118 262L150 250L176 276L206 246L226 252ZM540 130L474 206L510 200L542 240L574 196L614 212ZM960 170L904 226L936 222L962 256L990 218L1014 228ZM1290 260L1250 306L1280 300L1300 320L1322 298Z" fill="#fff"/>
   <path d="M-20 450C200 360 420 400 700 360C980 330 1200 330 1420 420V820H-20Z" fill="#eaf4ff" stroke="none"/>${[40,110,1330,1380,460,520,900].map((x,i)=>jelas(x,430-(i>3?50:0),.62)).join("")}
   <g transform="translate(228 340)"><path d="M0 50H120V120H0Z" fill="#a5714a"/><path d="M0 68H120M0 86H120M0 104H120" stroke="#7a4a2e" stroke-width="2"/><path d="M-20 56L60 0L140 56Z" fill="#fff"/><rect x="18" y="70" width="28" height="26" fill="#ffe45c"/><path d="M72 120V72H100V120Z" fill="#7a4a2e"/><path d="M92 16V-8H108V28" fill="#a5714a"/></g>
-  <path d="M-20 520C300 470 800 520 1420 470V820H-20Z" fill="#fff" stroke="none"/>${staza(p,"#9cc3e8","#d3e8fb")}
+  <path d="M-20 520C300 470 800 520 1420 470V820H-20Z" fill="#fff" stroke="none"/>${S}
   <g transform="translate(1290 640)"><circle cy="40" r="50" fill="#fff"/><circle cy="-34" r="34" fill="#fff"/><circle cx="-11" cy="-40" r="4" fill="${INK}"/><circle cx="11" cy="-40" r="4" fill="${INK}"/><path d="M0 -32L26 -26L0 -22Z" fill="#fb8500"/><path d="M-32 -10C-14 4 14 4 32 -10L34 4C14 16 -14 16 -34 4Z" fill="#f2564d"/><circle cy="30" r="4" fill="${INK}"/><circle cy="50" r="4" fill="${INK}"/><path d="M-46 26L-84 2M46 26L84 2" stroke="#8a5a3b" stroke-width="7"/><path d="M-24 -62H24V-68H16V-96H-16V-68H-24Z" fill="${INK}"/></g>
   <path d="M-20 740C400 700 900 770 1420 730V820H-20Z" fill="#eaf4ff" stroke="none"/>
   ${Array.from({length:46},()=>`<circle class="sni" style="animation-duration:${7+r()*9}s;animation-delay:-${r()*15}s" cx="${r()*1400}" cy="-10" r="${3+r()*5}" fill="#fff" stroke="#a9cbea" stroke-width="1.500"/>`).join("")}`,
- (r,p)=>`<defs><linearGradient id="nb" x2="0" y2="1"><stop stop-color="#1b1f4f"/><stop offset="1" stop-color="#5a3f9e"/></linearGradient></defs><rect width="1400" height="800" fill="url(#nb)" stroke="none"/>
+ (r,S)=>`<defs><linearGradient id="nb" x2="0" y2="1"><stop stop-color="#1b1f4f"/><stop offset="1" stop-color="#5a3f9e"/></linearGradient></defs><rect width="1400" height="800" fill="url(#nb)" stroke="none"/>
   ${Array.from({length:110},(_,i)=>`<circle class="${i%3?"":"tre"}" style="animation-delay:-${r()*3}s" cx="${r()*1400}" cy="${r()*800}" r="${1.500+r()*3}" fill="#fff" stroke="none"/>`).join("")}
   <path d="M100 330C400 200 900 260 1300 130" stroke="#fff" stroke-width="60" opacity=".06"/>
   <g transform="translate(150 210)"><circle r="68" fill="#ffe9a0"/><circle cx="-20" cy="-18" r="13" fill="#e6c866" stroke-width="2.500"/><circle cx="24" cy="12" r="17" fill="#e6c866" stroke-width="2.500"/><circle cx="-18" cy="30" r="8" fill="#e6c866" stroke-width="2.500"/></g>
   <g class="plv1"><g transform="translate(620 190) rotate(18)"><rect x="-28" y="-20" width="56" height="40" rx="8" fill="#cfd8e6"/><rect x="-104" y="-15" width="62" height="30" fill="#5fa0f2"/><rect x="42" y="-15" width="62" height="30" fill="#5fa0f2"/><path d="M-42 0H-28M28 0H42M0 -20V-40M-83 -15V15M-62 -15V15M63 -15V15M84 -15V15"/><circle cy="-44" r="6" fill="#f2564d"/></g></g>
-  ${staza(p,"#8f7be0","#b7a6f5")}
+  ${S}
   <g class="plv1" style="animation-duration:5s"><g transform="translate(560 230) rotate(40) scale(1.800)">${IK.raketa}</g></g>${P("zvijezda",1050,200,1,"plv1")}${P("zvijezda",80,660,.8,"tre")}${P("zvijezda",690,640,.8,"tre")}
   <g transform="translate(1310 640)"><ellipse rx="70" ry="22" cy="14" fill="#7ed957"/><path d="M-36 6C-36 -40 36 -40 36 6Z" fill="#bde0fe"/><circle cy="-8" r="15" fill="#25a368"/><circle cx="-5" cy="-10" r="3" fill="${INK}"/><circle cx="6" cy="-10" r="3" fill="${INK}"/><circle cx="-40" cy="16" r="5" fill="#ffc93c"/><circle cy="22" r="5" fill="#ffc93c"/><circle cx="40" cy="16" r="5" fill="#ffc93c"/></g>
   <path d="M-20 760C200 700 420 760 700 740C1000 720 1200 770 1420 720V820H-20Z" fill="#8f7be0"/><ellipse cx="240" cy="766" rx="40" ry="10" fill="#6f5cc4"/><ellipse cx="820" cy="768" rx="56" ry="11" fill="#6f5cc4"/><ellipse cx="1180" cy="764" rx="34" ry="8" fill="#6f5cc4"/>`];
+ const PUT=[["#c99a62","#efd3a0"],["#cda04f","#ffe6a3"],["#9cc3e8","#d3e8fb"],["#8f7be0","#b7a6f5"]];
+ const NEBO=["#cdeffd","#bfe8ff","#d7ecff","#1b1f4f"],TLO=["#6bbd55","#8cc647","#eaf4ff","#8f7be0"];
+ // uspravan ekran: scena 800x1400, staza vijuga prema dolje
+ const UP=[[[250,590],[560,700],[240,850],[550,985],[270,1130]],[[230,585],[560,665],[240,800],[565,905],[235,1035],[560,1150]],[[190,570],[410,570],[630,600],[630,765],[410,765],[190,790],[190,955],[410,965],[630,990],[560,1150]],[[220,500],[560,585],[250,700],[580,800],[240,910],[575,1015],[240,1115],[560,1210]]];
+ const UK=[["cvijet","gljiva","zir","jagoda"],["cvijet","patka","pile","mrkva"],[],["zvijezda"]];
  const T=(n,y,v,c)=>`<text y="${y}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${v}" fill="${c}" stroke="none">${n}</text>`;
  const stan=[
  (n,b)=>`<path d="M-34 0C-34 34 -40 50 -38 62H38C40 50 34 34 34 0Z" fill="#fff3dc"/><path d="M-13 62V36C-13 20 13 20 13 36V62Z" fill="#8a5a3b"/><circle cx="7" cy="46" r="2.500" fill="#ffc93c" stroke="none"/><path class="kruzic" d="M-78 8C-80 -56 -40 -84 0 -84C40 -84 80 -56 78 8C48 24 -48 24 -78 8Z" fill="${b}"/><circle cx="-52" cy="-20" r="10" fill="#fff" stroke="none" opacity=".9"/><circle cx="54" cy="-26" r="8" fill="#fff" stroke="none" opacity=".9"/><circle cx="-40" cy="-54" r="7" fill="#fff" stroke="none" opacity=".9"/><circle cx="36" cy="-60" r="6" fill="#fff" stroke="none" opacity=".9"/>${T(n,0,72,"#fff")}`,
  (n,b)=>`<path d="M0 20V64M0 58C-22 58 -34 46 -36 38C-18 36 -4 44 0 58ZM0 52C22 52 34 40 36 32C18 30 4 38 0 52Z" fill="#25a368" stroke-width="6"/><g class="kruzic">${Array.from({length:14},(_,i)=>`<ellipse cy="-62" rx="14" ry="24" fill="#ffc93c" transform="translate(0 -26) rotate(${i*360/14}) "/>`).join("")}</g><circle cy="-26" r="47" fill="${b}"/>${T(n,n>9?-6:-2,n>9?56:68,"#fff")}`,
  (n,b)=>`<path class="kruzic" d="M-72 60C-76 -20 -44 -60 0 -60C44 -60 76 -20 72 60Z" fill="#fff"/><path d="M-70 26H-34M34 26H70M-62 -10H-46M46 -10H62M-30 -44V-54M0 -60V-48M32 -46V-54M-52 26V60M52 26V60" stroke="#9cc3e8"/><path d="M-36 60V14C-36 -38 36 -38 36 14V60Z" fill="${b}"/>${T(n,36,50,"#fff")}`,
  (n,b)=>`<circle class="kruzic" r="56" fill="${b}"/><path d="M-52 -18C-20 -8 16 -30 46 -30M-54 16C-20 30 20 6 55 10" stroke="#fff" opacity=".35" stroke-width="9"/>${n%20===0?`<path d="M-50 22C-90 44 -96 34 -54 6M52 -22C92 -46 98 -32 54 -4C20 20 -20 34 -50 22" stroke="#ffc93c" stroke-width="8"/>`:`<circle cx="66" cy="-42" r="12" fill="#cfd8e6"/>`}${T(n,n>99?18:20,n>99?50:60,"#fff")}`];
- function mapa(w,d,sada){const S=SVJ[w],r=sluc(77+w*13);
-  const st=S.br.map((n,i)=>{const [x,y]=S.p[i],z=d.zv[n]||[0,0,0,0],kr=z.every(Boolean);const v=w===2?.82:1;
+ function mapa(w,d,sada,W,H,VR,DN){ // VR i DN: donja ivica gornje trake i gornja ivica dugmadi, u pikselima
+ const S=SVJ[w],r=sluc(77+w*13),om=W/H,up=om<.86,P=up?UP[w]:S.p,k0=up?1:w===2?.82:1;
+  const st=S.br.map((n,i)=>{const [x,y]=P[i],z=d.zv[n]||[0,0,0,0],kr=z.every(Boolean),v=up&&w===2?.95:k0;
    return `<g class="st${n===sada?" sada":""}" data-n="${n}" tabindex="0" role="button" aria-label="Broj ${n}" transform="translate(${x} ${y}) scale(${v})"><ellipse cy="64" rx="70" ry="13" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(stan[w](n,kr?"#e0a100":bojaBroja(w===3?n/10:n)),4.500)}</g>${kr?`<g transform="translate(-32 ${w===1?-140:w===0?-128:-104})">${sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L56 42Z" fill="#ffc93c"/><circle cx="32" cy="28" r="4" fill="#f2564d"/>`,4)}</g>`:""}<g transform="translate(0 88)">${z.map((q,k)=>`<circle cx="${-27+k*18}" r="6.500" fill="${q?"#ffc93c":"#fff"}" stroke="${INK}" stroke-width="2.500"/>`).join("")}</g></g>`}).join("");
-  const si=S.br.indexOf(sada),[bx,by]=S.p[Math.max(0,si)];
-  return svg("0 0 1400 800",sg(poz[w](r,S.p),4)+st+(si>=0?`<svg x="${bx-(w===2?150:178)}" y="${by-62}" width="${w===2?112:138}" height="${w===2?131:161}" overflow="visible" style="pointer-events:none">${brojko({n:sada,kapa:d.kapa})}</svg>`:""),"sc",'preserveAspectRatio="xMidYMid slice"')}
- return{mapa}})();
+  const si=S.br.indexOf(sada),[bx,by]=P[Math.max(0,si)],mali=w===2;
+  const desno=up&&!mali&&bx<400,bw=mali?(up?104:112):138,X=desno?bx+74:bx-(mali?(up?138:150):178);
+  const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada,kapa:d.kapa})}</svg>`:"";
+  // vidni okvir se prilagodi ekranu: ništa se ne siječe, nebo i trava se produže
+  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?116:100)*k0,dy=Math.max(...P.map(p=>p[1]))+100*k0;let vb,sc;
+  if(up){const s0=Math.min(W/800,(DN-VR)/(dy-gy)),vw=W/s0,vh=H/s0;vb=[400-vw/2,(gy+dy)/2-(VR+DN)/2/s0,vw,vh];
+   const uk=UK[w];sc=`<rect x="-900" y="-1600" width="2600" height="1900" fill="${NEBO[w]}" stroke="none"/><g transform="translate(-300 ${[-70,-60,-50,40][w]})">${poz[w](r,"")}</g><rect x="-900" y="${w===3?742:700}" width="2600" height="2400" fill="${w===3?"#5a3f9e":TLO[w]}" stroke="none"/>${w===3?Array.from({length:70},()=>`<circle cx="${r()*1300-250}" cy="${780+r()*900}" r="${1.5+r()*3}" fill="#fff" stroke="none"/>`).join("")+`<path d="M-600 1330C0 1270 700 1330 1500 1270V2600H-600Z" fill="#8f7be0"/>`:""}${staza(P,...PUT[w])}${uk.length?Array.from({length:9},(_,i)=>{const L=i%2,x=L?690+r()*50:20+r()*60,y=700+i*70;return P.some(([a,b])=>Math.hypot(a-x,b-y)<120)?"":`<g transform="translate(${x} ${y}) scale(.8)">${OBJ[uk[i%uk.length]]}</g>`}).join(""):""}`}
+  else{const s0=W/1400,vh=H/s0;vb=[0,(gy+dy)/2-(VR+DN)/2/s0,1400,vh];
+   sc=`<rect x="-900" y="-900" width="3200" height="1300" fill="${NEBO[w]}" stroke="none"/><rect x="-900" y="700" width="3200" height="1400" fill="${TLO[w]}" stroke="none"/>${poz[w](r,staza(P,...PUT[w]))}<rect x="-900" y="790" width="3200" height="1200" fill="${TLO[w]}" stroke="none"/>`}
+  return svg(vb.map(v=>v.toFixed(1)).join(" "),sg(sc,4)+st+jez,"sc",'preserveAspectRatio="xMidYMid slice"')}
+ const pozadina=(w,cls)=>svg("0 60 1400 740",sg(poz[w](sluc(77+w*13),""),4),cls,'preserveAspectRatio="xMidYMax slice"');
+ return{mapa,pozadina}})();
