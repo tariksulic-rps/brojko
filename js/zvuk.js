@@ -9,6 +9,8 @@ const Zvuk=(()=>{
  const baza=()=>new Promise((ok,no)=>{const r=indexedDB.open("brojko-glasovi",1);r.onupgradeneeded=()=>r.result.createObjectStore("a");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
  async function moj(id){try{const d=await baza();return await new Promise(ok=>{const q=d.transaction("a").objectStore("a").get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}}
  async function ucitaj(id){if(buf[id])return buf[id];return buf[id]=(async()=>{try{const m=await moj(id);let ab;if(m)ab=await m.arrayBuffer();else{const r=await fetch("a/"+id+".mp3");if(!r.ok)throw 0;ab=await r.arrayBuffer()}return await new Promise((a,b)=>ctx.decodeAudioData(ab,a,b))}catch(e){delete buf[id];return null}})()}
+ // preskoči tišinu na početku i kraju snimka, da se rečenice spajaju prirodno
+ function rub(b){if(b.rub)return b.rub;const a=b.getChannelData(0),n=a.length;let i=0,j=n-1;while(i<n&&Math.abs(a[i])<.012)i+=16;while(j>i&&Math.abs(a[j])<.012)j-=16;const od=Math.max(0,i/b.sampleRate-.04),kr=Math.min(b.duration,j/b.sampleRate+.09);return b.rub=kr-od>.1?[od,kr-od]:[0,b.duration]}
  const cekaj=ms=>new Promise(r=>setTimeout(r,ms));
  function stani(){tok++;if(trenutni){try{trenutni.stop()}catch(e){}trenutni=null}try{speechSynthesis.cancel()}catch(e){}}
  // reci("n5") ili reci("koliko_je","n2","plus","n3"); vraća Promise kad završi (true ako nije prekinuto)
@@ -16,7 +18,7 @@ const Zvuk=(()=>{
   if(!init())return true;if(ctx.state!=="running"){await Promise.race([ctx.resume().catch(()=>{}),cekaj(300)]);if(ctx.state!=="running"){await cekaj(300);return t===tok}}
   ids.forEach(ucitaj);
   for(const id of ids){const b=await ucitaj(id);if(t!==tok)return false;
-   if(b){const s=ctx.createBufferSource();s.buffer=b;s.connect(gGlas);trenutni=s;await new Promise(r=>{s.onended=r;s.start();setTimeout(r,b.duration*1000+400)})}
+   if(b){const s=ctx.createBufferSource(),[od,tr]=rub(b);s.buffer=b;s.connect(gGlas);trenutni=s;await new Promise(r=>{s.onended=r;s.start(0,od,tr);setTimeout(r,tr*1000+400)})}
    else await tts(TXT[id]||"");
    if(t!==tok)return false;await cekaj(60)}
   return t===tok}
