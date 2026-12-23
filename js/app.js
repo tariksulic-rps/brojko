@@ -40,16 +40,31 @@ const kolikoOpcija=()=>D.nivo===0&&D.ukupno<12?2:preciznost()>.85&&D.nivo>0?4:3;
 function konfete(k=22){const e=document.createElement("div");e.className="konf";const t=["jabuka","zvijezda","cvijet","srce","zir"];e.innerHTML=Array.from({length:k},()=>slika(izb(t)).replace("<svg",`<svg style="left:${sl(98)}vw;animation-duration:${1.8+Math.random()*1.6}s;animation-delay:${Math.random()*.7}s"`)).join("");document.body.append(e);setTimeout(()=>e.remove(),4200)}
 const POHV=["Bravo!","Super!","Odlično!","Tačno!","Sjajno!","Svaka čast!"];
 
+/* ================= INSTALACIJA NA UREĐAJ ================= */
+const instalirana=()=>matchMedia("(display-mode: standalone),(display-mode: fullscreen)").matches||navigator.standalone===true;
+const instDugme=()=>instalirana()?"":`<button class="instal" data-a="inst"><img src="icons/icon-192.png" alt="" width="64" height="64"><span><b>Instaliraj Brojka</b><small>Ikona na ekranu, radi i bez interneta</small></span></button>`;
+const instKlik=k=>klik(k,"[data-a=inst]",instaliraj);
+addEventListener("appinstalled",()=>{window.INST=null;$$(".instal").forEach(x=>x.remove());const e=prozor(`<img src="icons/icon-192.png" alt="" class="ikv"><h2>Brojko je instaliran!</h2><p>Od sada ga otvori dodirom na ikonu na početnom ekranu.</p><button class="dug zel" data-a="da">U redu</button>`);klik(e,"[data-a=da]",()=>e.remove())});
+async function instaliraj(){
+ if(window.INST){const p=window.INST;window.INST=null;try{p.prompt();await p.userChoice}catch(e){}return}
+ const u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),uApp=/FBAN|FBAV|Instagram|Viber|WhatsApp|; wv\)/i.test(u),and=/Android/.test(u);
+ const kor=uApp?["Ova stranica je otvorena unutar druge aplikacije.",`Otvori je u ${ios?"Safariju":"Chromeu"}: dodirni meni i izaberi „Otvori u pregledniku“ (Open in browser).`,"Zatim opet dodirni „Instaliraj Brojka“."]
+  :ios?["Otvori ovu stranicu u Safariju.","Dodirni dugme Podijeli (Share), kvadrat sa strelicom prema gore.","Izaberi „Add to Home Screen“ (Dodaj na početni ekran), pa „Add“."]
+  :and?["Dodirni meni ⋮ gore desno u Chromeu.","Izaberi „Dodaj na početni ekran“ ili „Instaliraj aplikaciju“.","Potvrdi sa „Instaliraj“."]
+  :["U Chromeu ili Edgeu klikni ikonu za instalaciju na desnoj strani adresne trake.","Ako je nema, otvori meni ⋮ i izaberi „Instaliraj Brojko“.","Potvrdi sa „Instaliraj“."];
+ const e=prozor(`<img src="icons/icon-192.png" alt="" class="ikv"><h2>Instaliraj Brojka</h2><ol class="korl">${kor.map(x=>`<li>${x}</li>`).join("")}</ol><p>${ios&&!uApp?"Na iPadu i iPhoneu ikona počinje bez dosadašnjeg napretka. Prenesi ga kroz Za roditelje, Sigurnosna kopija.":"Ako je Brojko već instaliran, otvori ga preko ikone na početnom ekranu."}</p><button class="dug zel" data-a="da">U redu</button>`);klik(e,"[data-a=da]",()=>e.remove())}
+try{instalirana()&&navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
 /* ================= KO IGRA ================= */
 function vKo(tiho){D=null;if(!S.djeca.length)return vNovi(true);
- const k=ekran(`${brda}<div class="ko pog skrol">${brojko({mood:"sretan"})}<h1>Ko se igra danas?</h1><div class="djeca">${S.djeca.map(d=>`<button class="dij" data-id="${esc(d.id)}" style="--b:${BOJE[S.djeca.indexOf(d)%7]}">${lik(d.lik)}<b>${esc(d.ime)}</b><small>${slika("jabuka")}${+d.jab||0}</small></button>`).join("")}<button class="dij nov" data-a="novo">${ik("plus")}<b>Novo dijete</b></button></div></div>`);
+ const k=ekran(`${brda}<div class="ko pog skrol">${brojko({mood:"sretan"})}<h1>Ko se igra danas?</h1><div class="djeca">${S.djeca.map(d=>`<button class="dij" data-id="${esc(d.id)}" style="--b:${BOJE[S.djeca.indexOf(d)%7]}">${lik(d.lik)}<b>${esc(d.ime)}</b><small>${slika("jabuka")}${+d.jab||0}</small></button>`).join("")}<button class="dij nov" data-a="novo">${ik("plus")}<b>Novo dijete</b></button></div>${instDugme()}</div>`);instKlik(k);
  klik(k,".dij[data-id]",b=>{D=S.djeca.find(d=>d.id===b.dataset.id);vDom(true)});klik(k,"[data-a=novo]",()=>kapija(()=>vNovi()));PONOVI=()=>vKo(true);if(tiho!==true)Zvuk.reci("ko")}
 function vNovi(prvo){let L="jednorog",N=0;
  const k=ekran(`${brda}<div class="pog skrol"><div class="forma kart"><div style="display:flex;align-items:center;gap:16px"><div style="width:96px;flex:none">${brojko()}</div><h2>${prvo?"Zdravo! Ja sam Brojko. Kako se ti zoveš?":"Novo dijete"}</h2></div>
  <div><label for="ime">Ime djeteta</label><input id="ime" type="text" maxlength="14" autocomplete="off" placeholder="npr. Lejla" style="margin-top:8px"></div>
  <div><h3>Izaberi drugara</h3><div class="izb" id="li">${Object.keys(LIKOVI).map(l=>`<button data-l="${l}" class="${l===L?"on":""}" aria-label="${l}">${lik(l)}</button>`).join("")}</div></div>
  <div><h3>Do kojeg broja dijete već broji?</h3><div class="izb niv" id="ni">${SVJ.map((s,i)=>`<button data-n="${i}" class="${i===N?"on":""}">${["Tek počinje","Do 5","Do 10","Do 20 i više"][i]}<small>${s.ime}, ${s.ozn}</small></button>`).join("")}</div></div>
- <div style="display:flex;gap:12px">${prvo?"":`<button class="dug" data-a="nazad">Odustani</button>`}<button class="dug zel" data-a="ok" style="flex:1;min-height:66px;font-size:26px">Krenimo!</button></div></div></div>`);
+ <div style="display:flex;gap:12px">${prvo?"":`<button class="dug" data-a="nazad">Odustani</button>`}<button class="dug zel" data-a="ok" style="flex:1;min-height:66px;font-size:26px">Krenimo!</button></div></div>${prvo?instDugme():""}</div>`,"nv");instKlik(k);
  klik(k,"#li button",b=>{L=b.dataset.l;$$("#li button").forEach(x=>x.classList.toggle("on",x===b))});klik(k,"#ni button",b=>{N=+b.dataset.n;$$("#ni button").forEach(x=>x.classList.toggle("on",x===b))});klik(k,"[data-a=nazad]",()=>vKo());
  klik(k,"[data-a=ok]",()=>{const i=$("#ime").value.trim();if(!i){$("#ime").focus();$("#ime").style.borderColor="var(--red)";return}D=sredi({ime:i,lik:L,nivo:N});S.djeca.push(D);spremi();vDom(true,true)})}
 
@@ -155,10 +170,11 @@ function vRoditelj(id){const d=S.djeca.find(x=>x.id===id)||D||S.djeca[0],moj=D;
  <div class="red2"><label for="niv">Težina za: ${esc(d.ime)}</label><select id="niv">${SVJ.map((s,i)=>`<option value="${i}" ${i===d.nivo?"selected":""}>${s.ime}, ${s.ozn}</option>`).join("")}</select></div>
  ${[["glas","Glasovi"],["sfx","Zvučni efekti"],["muzika","Tiha muzika"]].map(([a,t])=>`<div class="red2"><span>${t}</span><button class="prek" role="switch" aria-label="${t}" aria-checked="${S.pod[a]}" data-p="${a}"></button></div>`).join("")}
  <div class="red2"><label for="lim">Dnevno vrijeme po djetetu</label><select id="lim">${[[0,"bez ograničenja"],[10,"10 min"],[15,"15 min"],[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"60 min"]].map(([v,t])=>`<option value="${v}" ${v===S.pod.limit?"selected":""}>${t}</option>`).join("")}</select></div>
+ ${instalirana()?"":`<h2>Aplikacija</h2>${instDugme()}`}
  <h2>Glasovi</h2><p style="margin:0">Dodajte prave snimke umjesto privremenih glasova.</p><a class="mal" style="text-decoration:none;color:inherit;text-align:center" href="glasovi.html">Otvori stranicu za glasove</a>
  <h2>Sigurnosna kopija</h2><div class="tipke" style="justify-content:flex-start"><button class="mal" data-a="sp">Sačuvaj u fajl</button><button class="mal" data-a="vr">Vrati iz fajla</button><input type="file" id="fj" accept=".json,application/json" hidden></div>
  <h2>Profil: ${esc(d.ime)}</h2><div class="tipke" style="justify-content:flex-start"><button class="mal" data-a="im">Promijeni ime</button><button class="mal op2" data-a="re">Počni ispočetka</button><button class="mal op2" data-a="br">Obriši profil</button></div></div></div>`,"skrol rod");
- klik(k,"[data-a=nazad]",()=>{D=moj&&S.djeca.includes(moj)?moj:null;D?vDom():vKo()});klik(k,"[data-d]",b=>vRoditelj(b.dataset.d));klik(k,"[data-a=novo]",()=>vNovi());
+ klik(k,"[data-a=nazad]",()=>{D=moj&&S.djeca.includes(moj)?moj:null;D?vDom():vKo()});klik(k,"[data-d]",b=>vRoditelj(b.dataset.d));klik(k,"[data-a=novo]",()=>vNovi());instKlik(k);
  $("#niv").onchange=e=>{d.nivo=+e.target.value;spremi();vRoditelj(d.id)};$("#lim").onchange=e=>{S.pod.limit=+e.target.value;spremi()};
  klik(k,"[data-p]",b=>{const p=b.dataset.p;S.pod[p]=!S.pod[p];b.setAttribute("aria-checked",S.pod[p]);spremi();primijeni()});
  const potvrda=(t,dug,f)=>{const e=prozor(`<h2>${t}</h2><p>Ovo se ne može vratiti.</p><div class="tipke"><button class="dug crv" data-a="da">${dug}</button><button class="dug" data-a="ne">Odustani</button></div>`);klik(e,"[data-a=ne]",()=>e.remove());klik(e,"[data-a=da]",f)};

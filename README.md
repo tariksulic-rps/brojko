@@ -4,7 +4,7 @@ Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilag
 
 **Otvori:** https://tariksulic-rps.github.io/brojko/
 
-Na tabletu otvori link u Chromeu i izaberi meni ⋮ > *Dodaj na početni ekran* (na iPadu: Safari > Podijeli > *Dodaj na početni ekran*).
+**Instalacija:** otvori link i dodirni dugme *Instaliraj Brojka* na početnom ekranu igre (ili Za roditelje > Aplikacija). Na Androidu se otvori Chromeov prozor za instalaciju, a na iPadu i iPhoneu igra pokaže korake.
 
 ## Šta ima
 - **Više djece, svako svoj profil:** ime, drugar, nivo, jabuke, krune i napredak.

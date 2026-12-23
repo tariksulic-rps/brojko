@@ -262,3 +262,9 @@ svg{display:block}.ik{width:1.3em;height:1.3em;flex:none}
 .kucb{flex-direction:row}.kucb .sobaw{flex:1.75}.trgo{flex:1;flex-wrap:wrap;overflow:auto;justify-content:center;align-content:flex-start}.trgo::before,.trgo::after{display:none}.roba{width:calc(50% - 6px);max-width:150px}.roba>svg{height:44px}
 .zec{grid-template-columns:auto 1fr;grid-template-rows:1fr;align-items:center}.zec .lik{width:min(8cqw,24cqh)}.zec>div{height:100%;align-content:center}
 .zav{padding:8px}.zav .kart{max-width:min(94vw,calc(760*var(--u)));padding:calc(18*var(--u))}.zav .kart:has(>.brojko){grid-template-columns:auto auto;column-gap:calc(30*var(--u))}.zav .kart>.brojko{grid-row:1/span 5;width:calc(230*var(--u))}}
+/* dugme za instalaciju */
+.instal{display:flex;align-items:center;gap:calc(14*var(--u));background:#fff;border-radius:calc(24*var(--u));padding:calc(8*var(--u)) calc(24*var(--u)) calc(8*var(--u)) calc(9*var(--u));box-shadow:0 5px 0 rgba(29,53,87,.2);text-align:left;flex:none;margin:calc(8*var(--u)) auto;max-width:100%}
+.instal:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(29,53,87,.2)}.instal img{width:max(48px,calc(66*var(--u)));height:auto;border-radius:22%;flex:none}.instal b{display:block;font:800 max(18px,calc(25*var(--u)))/1.1 Baloo}.instal small{font-size:max(13px,calc(16*var(--u)))}
+.rod .instal{background:#e2f6ea;box-shadow:none;margin:0}.ikv{width:calc(130*var(--u));height:auto;border-radius:22%}.korl{text-align:left;margin:0;padding-left:1.4em;font-size:max(16px,calc(21*var(--u)));display:grid;gap:8px}
+@media(orientation:landscape) and (max-height:520px){.nv .instal{display:none}.dij{padding-block:6px}.dij .lik{width:46%}.ko{gap:6px 14px}.djeca{padding-bottom:4px}.ko .instal{grid-column:1/-1;margin:0 auto;padding-block:3px}.ko .instal img{width:42px}.ko .instal small{display:none}.zav .kart:has(>.ikv){gap:6px}.ikv{width:52px}}
+@media(orientation:portrait) and (max-height:700px){.nv .instal{display:none}}
