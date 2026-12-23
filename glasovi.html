@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brojko: glasovi</title><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="css/stil.css">
+<style>
+body{overflow:auto;background:#f4f7fb;font-size:17px;user-select:text;-webkit-user-select:text}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:18px}
+h1{font-size:34px}h2{font-size:24px}.kart{display:grid;gap:12px;border-radius:22px;padding:20px}
+#pad{border:4px dashed #8fa6c2;border-radius:22px;padding:30px 16px;text-align:center;background:#fff;cursor:pointer;font:700 21px/1.4 Baloo}#pad.nad{background:#e2f6ea;border-color:var(--ok)}
+#pad small{font:400 16px Andika;display:block}.rd{display:grid;grid-template-columns:130px 1fr auto auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid #dfe7f2}
+.rd code{font-size:15px;overflow-wrap:anywhere}.rd.ima code::after{content:" ✓";color:#1a7a4d;font-weight:700}.rd .mal{padding:4px 12px;min-height:44px}pre{background:#eef3f9;border-radius:12px;padding:12px;overflow:auto;margin:0;font-size:15px;white-space:pre-wrap}
+.tipke{justify-content:flex-start}a{color:#1c57a6}p{margin:0}@media(max-width:600px){.rd{grid-template-columns:1fr auto auto}.rd span{grid-row:2;grid-column:1/-1}}
+</style>
+</head>
+<body><main>
+<a href="./">‹ Nazad u igru</a>
+<h1>Glasovi za Brojka</h1>
+<p id="st">Učitavam popis…</p>
+<div id="pad" role="button" tabindex="0">Prevuci ovdje sve mp3 fajlove odjednom, ili dodirni da ih izabereš<small>Ime fajla mora biti kao u popisu, npr. <b>n5.mp3</b> za „Pet.“</small></div><input id="fi" type="file" accept="audio/*,.mp3" multiple hidden>
+<p id="por" role="status"></p>
+<div class="tipke"><button class="mal gl" id="zip">Preuzmi moje snimke (ZIP za GitHub)</button><button class="mal" id="csv">Preuzmi popis tekstova</button><button class="mal op2" id="br">Obriši moje snimke s ovog uređaja</button></div>
+<div class="kart"><h2>Najbrže: sve odjednom kroz ElevenLabs</h2><p>Na računaru, u folderu aplikacije, pokreni ovo sa svojim API ključem. Skripta sama napravi sve fajlove glasom „Bosanac“.</p><pre>pip install requests
+python glasovi.py eleven TVOJ_API_KLJUC</pre><p>Snimke dodate na ovoj stranici rade odmah, ali samo na ovom uređaju. Za sve uređaje raspakuj ZIP u folder <b>a</b>, pokreni <b>python alati/sw.py</b> i pošalji na GitHub.</p></div>
+<div class="kart"><h2>Popis</h2><div id="pop"></div></div>
+</main>
+<script src="js/zvuk.js"></script>
+<script>
+const $=s=>document.querySelector(s);let T={},MOJ=new Set;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const op=async(m,f)=>{const d=await Zvuk.baza();return new Promise((ok,no)=>{const t=d.transaction("a",m),q=f(t.objectStore("a"));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)})};
+async function osvjezi(){MOJ=new Set(await op("readonly",s=>s.getAllKeys()));$("#st").textContent=`Aplikacija ima ${Object.keys(T).length} glasova (${Object.values(T).join("").length} znakova). Tvojih snimaka na ovom uređaju: ${MOJ.size}.`;document.querySelectorAll(".rd").forEach(r=>r.classList.toggle("ima",MOJ.has(r.dataset.k)))}
+async function primi(fs,k){let d=0,n=[];for(const f of fs){const id=k||f.name.replace(/\.[^.]+$/,"").trim();if(!T[id]){n.push(f.name);continue}await op("readwrite",s=>s.put(f.slice(0,f.size,f.type||"audio/mpeg"),id));d++}Zvuk.zaboravi();await osvjezi();$("#por").textContent=`Dodato: ${d}.`+(n.length?` Nisu u popisu: ${n.slice(0,8).join(", ")}${n.length>8?"…":""}`:"")}
+fetch("glasovi.json").then(r=>r.json()).then(j=>{T=j;$("#pop").innerHTML=Object.entries(T).map(([k,t])=>`<div class="rd" data-k="${k}"><code>${k}.mp3</code><span>${esc(t)}</span><button class="mal" data-s>Slušaj</button><button class="mal" data-d>Dodaj</button></div>`).join("");osvjezi()});
+let K=null;$("#fi").onchange=e=>{primi([...e.target.files],K);K=null;e.target.value=""};const pad=$("#pad");pad.onclick=()=>{K=null;$("#fi").multiple=true;$("#fi").click()};pad.onkeydown=e=>{if(e.key==="Enter")pad.click()};
+pad.ondragover=e=>{e.preventDefault();pad.classList.add("nad")};pad.ondragleave=()=>pad.classList.remove("nad");pad.ondrop=e=>{e.preventDefault();pad.classList.remove("nad");primi([...e.dataTransfer.files])};
+$("#pop").onclick=e=>{const r=e.target.closest(".rd");if(!r)return;if(e.target.matches("[data-s]"))Zvuk.reci(r.dataset.k);if(e.target.matches("[data-d]")){K=r.dataset.k;$("#fi").multiple=false;$("#fi").click()}};
+const sk=(b,n)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;a.click()};
+$("#csv").onclick=()=>sk(new Blob(["\ufefffajl,tekst\r\n"+Object.entries(T).map(([k,t])=>`${k}.mp3,"${t.replace(/"/g,'""')}"`).join("\r\n")],{type:"text/csv"}),"glasovi.csv");
+$("#br").onclick=async()=>{const b=$("#br");if(!b.dataset.p){b.dataset.p=1;b.textContent="Sigurno? Dodirni još jednom";setTimeout(()=>{delete b.dataset.p;b.textContent="Obriši moje snimke s ovog uređaja"},4000);return}await op("readwrite",s=>s.clear());Zvuk.zaboravi();osvjezi();$("#por").textContent="Obrisano. Opet se koriste glasovi iz aplikacije."};
+const CT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0}),crc=u=>{let c=~0;for(const b of u)c=CT[(c^b)&255]^c>>>8;return~c>>>0};
+$("#zip").onclick=async()=>{if(!MOJ.size){$("#por").textContent="Još nema tvojih snimaka.";return}const P=[],C=[];let o=0;for(const k of MOJ){const u=new Uint8Array(await(await op("readonly",s=>s.get(k))).arrayBuffer()),n=new TextEncoder().encode(k+".mp3"),c=crc(u);const h=(sig,cd)=>{const v=new DataView(new ArrayBuffer(cd?46:30));let p=0;const w=x=>{v.setUint16(p,x,true);p+=2},d=x=>{v.setUint32(p,x,true);p+=4};d(sig);if(cd)w(20);w(20);w(0);w(0);w(0);w(0x5c21);d(c);d(u.length);d(u.length);w(n.length);w(0);if(cd){w(0);w(0);w(0);d(0);d(o)}return new Uint8Array(v.buffer)};C.push(h(0x02014b50,true),n);P.push(h(0x04034b50),n,u);o+=30+n.length+u.length}const cs=C.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,MOJ.size,true);e.setUint16(10,MOJ.size,true);e.setUint32(12,cs,true);e.setUint32(16,o,true);sk(new Blob([...P,...C,e.buffer],{type:"application/zip"}),"brojko-glasovi.zip")};
+</script></body></html>

@@ -1,0 +1,36 @@
+# Pravi glasove na GitHubu: Actions > Napravi glasove > Run workflow
+name: Napravi glasove
+on:
+  workflow_dispatch:
+    inputs:
+      glas:
+        description: "Koji glas"
+        type: choice
+        options: [vesna, eleven]
+        default: vesna
+permissions:
+  contents: write
+jobs:
+  glasovi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install edge-tts requests
+      - name: Napravi glasove
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GLAS: ${{ inputs.glas }}
+        run: python glasovi.py "$GLAS"
+      - name: Sačuvaj
+        env:
+          GLAS: ${{ inputs.glas }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add a sw.js
+          git diff --cached --quiet || git commit -m "Novi glasovi ($GLAS)"
+          git pull --rebase
+          git push

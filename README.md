@@ -1,1 +1,40 @@
-# brojko
+# Brojko
+
+Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Radi na tabletu, telefonu i računaru, i bez interneta nakon prvog otvaranja.
+
+**Otvori:** https://tariksulic-rps.github.io/brojko/
+
+Na tabletu otvori link u Chromeu i izaberi meni ⋮ > *Dodaj na početni ekran* (na iPadu: Safari > Podijeli > *Dodaj na početni ekran*).
+
+## Šta ima
+- **Više djece, svako svoj profil:** ime, drugar, nivo, jabuke, krune i napredak.
+- **Četiri svijeta:** Šuma (do 5), Livada (do 10), Planina (do 20), Svemir (do 100). Ništa nije zaključano.
+- **Lekcija za svaki broj:** upoznaj, broji, piši (vođeno pa samostalno), pokaži šta znaš. Na kraju zlatna kruna.
+- **12 igara:** Nahrani Brojka, Koliko ih ima?, Krijesnice, Vozić, Žabac skače, Gladni krokodil, Raketa, Spoji tačke, Prodavnica, Ljestve i tobogani (jedan ili dva igrača), Parovi, Piši na tabli.
+- **Računanje na svakom nivou:** sabiranje, oduzimanje, množenje, dijeljenje i Velika trka.
+- **Kućica:** osvojene jabuke se troše na namještaj i kape, a kupovina je opet brojanje.
+- **Za roditelje** (zaštićeno računom): napredak po brojevima i operacijama, dnevno vrijeme, zvuk, sigurnosna kopija.
+
+Napredak se sprema samo na uređaju na kojem se igra. Za prenos na drugi uređaj koristi *Sigurnosna kopija*.
+
+## Glasovi
+Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), a snimci su u folderu `a`.
+
+- **ElevenLabs, sve odjednom:** `pip install requests`, pa `python glasovi.py eleven TVOJ_API_KLJUC`
+- **Ručno:** otvori `glasovi.html` (Za roditelje > Glasovi) i prevuci mp3 fajlove
+- **Besplatni glas Vesna:** `pip install edge-tts`, pa `python glasovi.py vesna`
+- **Na GitHubu, bez računara:** Actions > *Napravi glasove* (za ElevenLabs prvo dodaj secret `ELEVENLABS_API_KEY`)
+
+## Fajlovi
+| Fajl | Sadržaj |
+|---|---|
+| `js/crtezi.js` | Brojko, predmeti, ikone, namještaj (sve je SVG kod) |
+| `js/svijet.js` | mape četiri svijeta |
+| `js/pisanje.js` | pisanje prstom i prepoznavanje cifara |
+| `js/igre.js` | sve igre i računanje |
+| `js/app.js` | profili, lekcije, kućica, roditelji |
+| `js/zvuk.js` | glasovi, zvučni efekti, muzika |
+
+Poslije svake izmjene pokreni `python alati/sw.py`, da tableti preuzmu novu verziju.
+
+Fontovi: Baloo 2 i Andika (SIL Open Font License, u folderu `fonts`).
