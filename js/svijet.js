@@ -67,7 +67,7 @@ const Svijet=(()=>{
   const desno=up&&!mali&&bx<400,bw=mali?(up?104:112):138,X=desno?bx+74:bx-(mali?(up?138:150):178);
   const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada,kapa:d.kapa})}</svg>`:"";
   // vidni okvir se prilagodi ekranu: ništa se ne siječe, nebo i trava se produže
-  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?116:100)*k0,dy=Math.max(...P.map(p=>p[1]))+100*k0;let vb,sc;
+  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?130:104)*k0,dy=Math.max(...P.map(p=>p[1]))+100*k0;let vb,sc;
   if(up){const s0=Math.min(W/800,(DN-VR)/(dy-gy)),vw=W/s0,vh=H/s0;vb=[400-vw/2,(gy+dy)/2-(VR+DN)/2/s0,vw,vh];
    const uk=UK[w];sc=`<rect x="-900" y="-1600" width="2600" height="1900" fill="${NEBO[w]}" stroke="none"/><g transform="translate(-300 ${[-70,-60,-50,40][w]})">${poz[w](r,"")}</g><rect x="-900" y="${w===3?742:700}" width="2600" height="2400" fill="${w===3?"#5a3f9e":TLO[w]}" stroke="none"/>${w===3?Array.from({length:70},()=>`<circle cx="${r()*1300-250}" cy="${780+r()*900}" r="${1.5+r()*3}" fill="#fff" stroke="none"/>`).join("")+`<path d="M-600 1330C0 1270 700 1330 1500 1270V2600H-600Z" fill="#8f7be0"/>`:""}${staza(P,...PUT[w])}${uk.length?Array.from({length:9},(_,i)=>{const L=i%2,x=L?690+r()*50:20+r()*60,y=700+i*70;return P.some(([a,b])=>Math.hypot(a-x,b-y)<120)?"":`<g transform="translate(${x} ${y}) scale(.8)">${OBJ[uk[i%uk.length]]}</g>`}).join(""):""}`}
   else{const s0=W/1400,vh=H/s0;vb=[0,(gy+dy)/2-(VR+DN)/2/s0,1400,vh];
