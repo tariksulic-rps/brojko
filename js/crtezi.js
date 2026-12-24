@@ -9,17 +9,29 @@ function zvijezdaPts(cx,cy,R,r,n,rot=-90){let p=[];for(let i=0;i<n*2;i++){const 
 
 /* ---------- KAPE za Brojka (koordinate Brojkovog crteža 200x220) ---------- */
 const KAPE={
- kapa:{ime:"Zimska kapa",c:8,s:`<path d="M58 50C58 18 142 18 142 50Z" fill="#f2564d"/><path d="M78 27C74 34 73 42 73 49M100 24V49M122 27C126 34 127 42 127 49" stroke="#c93a32"/><rect x="50" y="44" width="100" height="16" rx="8" fill="#fff"/><circle cx="100" cy="17" r="11" fill="#fff"/>`},
- kruna:{ime:"Kruna",c:15,s:`<path d="M60 54L54 16L78 34L100 8L122 34L146 16L140 54Z" fill="#ffc93c"/><path d="M60 54H140" stroke-width="7"/><circle cx="100" cy="36" r="6" fill="#f2564d"/><circle cx="76" cy="43" r="4" fill="#2f7de1"/><circle cx="124" cy="43" r="4" fill="#25a368"/>`},
- masna:{ime:"Mašna",c:8,s:`<path d="M100 38C84 16 62 18 62 36C62 54 84 56 100 42C116 56 138 54 138 36C138 18 116 16 100 38Z" fill="#f15bb5"/><circle cx="100" cy="39" r="9" fill="#ffc2d1"/>`},
- sesir:{ime:"Čarobni šešir",c:12,s:`<path d="M66 52L104 -8L134 52Z" fill="#7a4fd0"/><ellipse cx="100" cy="53" rx="54" ry="9" fill="#5b35ad"/><polygon points="${zvijezdaPts(101,30,9,4,5)}" fill="#ffc93c" stroke-width="2"/><circle cx="86" cy="42" r="3" fill="#ffc93c" stroke="none"/><circle cx="118" cy="42" r="3" fill="#ffc93c" stroke="none"/>`},
- kaciga:{ime:"Kaciga astronauta",c:20,s:`<ellipse cx="100" cy="94" rx="74" ry="66" fill="#bde0fe" fill-opacity=".28" stroke-width="5" stroke="#e6ebf3"/><ellipse cx="100" cy="94" rx="77" ry="69"/><path d="M50 62C60 46 74 40 84 38" stroke="#fff" stroke-width="7"/><path d="M100 25V8" /><circle cx="100" cy="6" r="6" fill="#f2564d"/>`},
- naocale:{ime:"Naočale",c:6,s:`<circle cx="77" cy="94" r="18" fill="#bde0fe" fill-opacity=".45"/><circle cx="123" cy="94" r="18" fill="#bde0fe" fill-opacity=".45"/><path d="M95 92Q100 88 105 92M59 90L46 84M141 90L154 84" stroke-width="4"/>`}
+ kapa:{t:"g",ime:"Zimska kapa",c:8,s:`<path d="M58 50C58 18 142 18 142 50Z" fill="#f2564d"/><path d="M78 27C74 34 73 42 73 49M100 24V49M122 27C126 34 127 42 127 49" stroke="#c93a32"/><rect x="50" y="44" width="100" height="16" rx="8" fill="#fff"/><circle cx="100" cy="17" r="11" fill="#fff"/>`},
+ kruna:{t:"g",ime:"Kruna",c:15,s:`<path d="M60 54L54 16L78 34L100 8L122 34L146 16L140 54Z" fill="#ffc93c"/><path d="M60 54H140" stroke-width="7"/><circle cx="100" cy="36" r="6" fill="#f2564d"/><circle cx="76" cy="43" r="4" fill="#2f7de1"/><circle cx="124" cy="43" r="4" fill="#25a368"/>`},
+ masna:{t:"g",ime:"Mašna",c:0,s:`<path d="M100 38C84 16 62 18 62 36C62 54 84 56 100 42C116 56 138 54 138 36C138 18 116 16 100 38Z" fill="#f15bb5"/><circle cx="100" cy="39" r="9" fill="#ffc2d1"/>`},
+ sesir:{t:"g",ime:"Čarobni šešir",c:12,s:`<path d="M66 52L104 -8L134 52Z" fill="#7a4fd0"/><ellipse cx="100" cy="53" rx="54" ry="9" fill="#5b35ad"/><polygon points="${zvijezdaPts(101,30,9,4,5)}" fill="#ffc93c" stroke-width="2"/><circle cx="86" cy="42" r="3" fill="#ffc93c" stroke="none"/><circle cx="118" cy="42" r="3" fill="#ffc93c" stroke="none"/>`},
+ kaciga:{t:"g",ime:"Kaciga astronauta",c:20,s:`<ellipse cx="100" cy="94" rx="74" ry="66" fill="#bde0fe" fill-opacity=".28" stroke-width="5" stroke="#e6ebf3"/><ellipse cx="100" cy="94" rx="77" ry="69"/><path d="M50 62C60 46 74 40 84 38" stroke="#fff" stroke-width="7"/><path d="M100 25V8" /><circle cx="100" cy="6" r="6" fill="#f2564d"/>`},
+ naocale:{t:"o",ime:"Naočale",c:0,s:`<circle cx="77" cy="94" r="18" fill="#bde0fe" fill-opacity=".45"/><circle cx="123" cy="94" r="18" fill="#bde0fe" fill-opacity=".45"/><path d="M95 92Q100 88 105 92M59 90L46 84M141 90L154 84" stroke-width="4"/>`},
+ rodj:{t:"g",ime:"Rođendanska kapa",c:6,s:`<path d="M66 52L102 -14L134 52C112 60 88 60 66 52Z" fill="#5fa0f2"/><path d="M78 30L124 34M72 44L130 46" stroke="#fff" stroke-width="7"/><path d="M66 52L102 -14L134 52C112 60 88 60 66 52Z"/><circle cx="102" cy="-14" r="10" fill="#ffc93c"/>`},
+ gusar:{t:"g",ime:"Gusarski šešir",c:10,s:`<path d="M36 58C44 6 78 4 100 14C122 4 156 6 164 58C140 44 60 44 36 58Z" fill="#2b3550"/><path d="M44 52C64 40 136 40 156 52" stroke="#ffc93c" stroke-width="5"/><circle cx="100" cy="28" r="9" fill="#fff"/><path d="M94 40H106M88 34L112 44M112 34L88 44" stroke="#fff"/>`},
+ kuhar:{t:"g",ime:"Kuharska kapa",c:7,s:`<path d="M64 40C40 36 44 4 70 8C78 -14 122 -14 130 8C156 4 160 36 136 40V56H64Z" fill="#fff"/><path d="M64 44H136M84 40V26M116 40V26"/>`},
+ vijenac:{t:"g",ime:"Cvjetni vijenac",c:5,s:`<path d="M46 64C62 38 138 38 154 64" stroke="#25a368" stroke-width="9"/>${[[50,60,"#f15bb5"],[74,46,"#ffc93c"],[100,41,"#f2564d"],[126,46,"#7a4fd0"],[150,60,"#5fa0f2"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cy="-7" r="6" fill="${c}" stroke-width="2" transform="rotate(${a})"/>`).join("")}<circle r="4.500" fill="#fff" stroke-width="2"/></g>`).join("")}`},
+ suncane:{t:"o",ime:"Sunčane naočale",c:6,s:`<path d="M54 84H96C98 108 58 112 54 84ZM104 84H146C142 112 102 108 104 84Z" fill="#2b3550"/><path d="M96 88Q100 84 104 88M54 86L44 80M146 86L156 80" stroke-width="5"/><path d="M62 90L72 98M112 90L122 98" stroke="#8ecbff" stroke-width="4"/>`},
+ srcaste:{t:"o",ime:"Naočale srca",c:8,s:`<path d="M77 112C56 98 52 86 58 79C64 72 75 76 77 84C79 76 90 72 96 79C102 86 98 98 77 112ZM123 112C102 98 98 86 104 79C110 72 121 76 123 84C125 76 136 72 142 79C148 86 144 98 123 112Z" fill="#f15bb5" fill-opacity=".75"/><path d="M56 82L45 78M144 82L155 78" stroke-width="4"/>`},
+ sal:{t:"v",ime:"Šal",c:5,s:`<path d="M58 134C84 152 116 152 142 134L146 148C118 168 82 168 54 148Z" fill="#f2564d"/><path d="M120 154L126 192L144 188L138 146Z" fill="#f2564d"/><path d="M72 142L70 156M92 148V162M112 148V162M130 142L133 154M124 180L142 176" stroke="#fff" stroke-width="5"/><path d="M58 134C84 152 116 152 142 134L146 148C118 168 82 168 54 148Z"/>`},
+ leptirm:{t:"v",ime:"Leptir-mašna",c:4,s:`<path d="M100 144C86 128 68 132 68 144C68 156 86 160 100 146C114 160 132 156 132 144C132 132 114 128 100 144Z" fill="#7a4fd0"/><circle cx="100" cy="145" r="7" fill="#ffc93c"/>`},
+ medalja:{t:"v",ime:"Medalja",c:9,s:`<path d="M66 136L98 164M134 136L102 164" stroke-width="13"/><path d="M66 136L98 164M134 136L102 164" stroke="#2f7de1" stroke-width="7"/><circle cx="100" cy="174" r="22" fill="#ffc93c"/><text x="100" y="185" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="30" fill="${INK}" stroke="none">1</text>`},
+ plast:{t:"v",ime:"Junački plašt",c:14,z:`<path d="M60 128C20 160 8 196 6 214C40 200 60 216 100 208C140 216 160 200 194 214C192 196 180 160 140 128Z" fill="#c93a32"/>`,s:`<path d="M60 134C84 150 116 150 140 134" stroke-width="13"/><path d="M60 134C84 150 116 150 140 134" stroke="#f2564d" stroke-width="7"/><polygon points="${zvijezdaPts(100,146,13,6,5)}" fill="#ffc93c"/>`}
 };
+const BOD={smedja:["#7a4a2e","#9c6640","#b97f52"],roza:["#c93a80","#f15bb5","#ff9fd0"],lila:["#56339b","#7a4fd0","#a98ae6"],plava:["#1c57a6","#3a86ff","#8ecbff"],tirkiz:["#0a7f93","#1fb5c4","#8be3e4"],zelena:["#1a7a4d","#35b56f","#8ddc9a"],zuta:["#d18600","#ffb703","#ffe07a"],crvena:["#a52a24","#f2564d","#ff9a90"],duga:["#7a4fd0","#2fb0e8","#ffc93c"]};
 const JAB_POZ=[[100,20],[70,27],[130,27],[45,46],[155,46],[29,72],[171,72],[22,102],[178,102],[28,132]];
 
 function brojko(o={}){
- const {n="",mood="sretan",kapa="",jabuke=0,cls="",boja}=o;const col=boja||(n===""?"#25a368":bojaBroja(+n));
+ const {n="",mood="sretan",kapa,jabuke=0,cls="",boja}=o;const dj=typeof D!=="undefined"&&D||{},B=BOD[dj.bod]||BOD.smedja; // odjeća i boja djeteta koje se igra
+ const od=kapa===""?[]:[kapa||(dj.od||{}).g,(dj.od||{}).o,(dj.od||{}).v].map(x=>KAPE[x]).filter(Boolean);const col=boja||(n===""?"#25a368":bojaBroja(+n));
  const oci={
   sretan:`<g class="oci"><ellipse cx="77" cy="94" rx="9" ry="11" fill="${INK}"/><ellipse cx="123" cy="94" rx="9" ry="11" fill="${INK}"/><circle cx="80" cy="89.500" r="3.600" fill="#fff" stroke="none"/><circle cx="126" cy="89.500" r="3.600" fill="#fff" stroke="none"/><circle cx="74.500" cy="98" r="1.800" fill="#fff" stroke="none"/><circle cx="120.500" cy="98" r="1.800" fill="#fff" stroke="none"/></g>`,
   slavi:`<path d="M66 97Q77 81 88 97M112 97Q123 81 134 97" stroke-width="5"/>`,
@@ -33,10 +45,10 @@ function brojko(o={}){
  const ns=String(n);
  return svg("0 -14 200 234",sg(`
  <ellipse cx="100" cy="212" rx="58" ry="7" fill="#1d3557" fill-opacity=".14" stroke="none"/>
- <polygon points="${zvijezdaPts(100,108,92,72,17)}" fill="#7a4a2e"/>
- <polygon points="${zvijezdaPts(100,108,79,61,17,-80)}" fill="#9c6640" stroke="none"/>
- <polygon points="${zvijezdaPts(100,108,67,52,15,-90)}" fill="#b97f52" stroke="none"/>
- ${jab}
+ <polygon points="${zvijezdaPts(100,108,92,72,17)}" fill="${B[0]}"/>
+ <polygon points="${zvijezdaPts(100,108,79,61,17,-80)}" fill="${B[1]}" stroke="none"/>
+ <polygon points="${zvijezdaPts(100,108,67,52,15,-90)}" fill="${B[2]}" stroke="none"/>
+ ${od.map(x=>x.z||"").join("")}${jab}
  <path d="M74 196C62 198 58 210 70 211H90C94 205 90 196 84 194Z" fill="#f3c79b"/><path d="M126 196C138 198 142 210 130 211H110C106 205 110 196 116 194Z" fill="#f3c79b"/>
  ${ruka.join("")}
  <path d="M100 118C140 118 152 146 150 168C148 194 126 204 100 204C74 204 52 194 50 168C48 146 60 118 100 118Z" fill="#ffe3c2"/>
@@ -46,7 +58,7 @@ function brojko(o={}){
  ${oci}<path d="M100 104C109 104 112 108 109 112C106 117 103 118 100 118C97 118 94 117 91 112C88 108 91 104 100 104Z" fill="${INK}" stroke-width="1"/><ellipse cx="97" cy="107.500" rx="3" ry="1.600" fill="#fff" stroke="none"/>${usta}
  <circle cx="100" cy="172" r="26" fill="#fff"/>
  ${ns!==""?`<text x="100" y="${ns.length>2?181:184}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${ns.length>2?26:ns.length>1?32:38}" fill="${col}" stroke="none">${ns}</text>`:`<path d="M100 186C86 176 84 164 92 161C97 159 100 164 100 166C100 164 103 159 108 161C116 164 114 176 100 186Z" fill="#f2564d" stroke-width="2"/>`}
- ${kapa&&KAPE[kapa]?KAPE[kapa].s:""}`,3.500),"brojko "+mood+" "+cls);
+ ${od.slice().reverse().map(x=>x.s).join("")}`,3.500),"brojko "+mood+" "+cls);
 }
 
 /* ---------- PREDMETI za brojanje (64x64) ---------- */

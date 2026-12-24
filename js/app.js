@@ -7,7 +7,9 @@ const pauza=ms=>new Promise(r=>setTimeout(r,ms));
 const KLJ="brojko-1";
 let S={djeca:[],pod:{glas:true,sfx:true,muzika:false,limit:0}};
 try{const x=JSON.parse(localStorage.getItem(KLJ));if(x&&Array.isArray(x.djeca))S={djeca:x.djeca.map(sredi),pod:{...S.pod,...x.pod}}}catch(e){}
-function sredi(d){return{id:"d"+Date.now()+sl(999),ime:"Dijete",lik:"zeko",nivo:0,jab:0,ukupno:0,num:{},op:{},zv:{},kuca:[],kape:[],kapa:"",vr:{},niz:[],pred:0,...d}}
+function sredi(d){return{id:"d"+Date.now()+sl(999),ime:"Dijete",lik:"zeko",nivo:0,jab:0,ukupno:0,num:{},op:{},zv:{},kuca:[],kape:[],kapa:"",vr:{},niz:[],pred:0,...d,...preseli(d)}}
+// stariji zapisi: jedna kapa -> odjeća po mjestima, i stanje kućice
+function preseli(d){const od={g:"",o:"",v:"",...d.od};if(d.kapa&&!d.od&&KAPE[d.kapa])od[KAPE[d.kapa].t]=d.kapa;return{od,kapa:undefined,ku:{soba:0,noc:false,...d.ku,poz:{...(d.ku&&d.ku.poz)}}}}
 const spremi=()=>{try{localStorage.setItem(KLJ,JSON.stringify(S))}catch(e){}};
 let D=null; // dijete koje se igra
 const primijeni=()=>{Zvuk.op.glas=S.pod.glas;Zvuk.op.sfx=S.pod.sfx;Zvuk.muzika(S.pod.muzika)};
@@ -18,12 +20,18 @@ function najbolje(n,W,H,ra=6,om=1){let b=[1,0];for(let c=1;c<=n;c++){const r=Mat
 function uklopi(e){const n=+e.dataset.n||e.children.length;if(!n||!e.clientWidth)return;if(e.firstElementChild.tagName==="SPAN"){e.style.paddingInline=0;return}const m=Math.min(e.clientWidth,e.clientHeight),ra=Math.max(3,Math.min(16,m*.03)),[c,s0]=najbolje(n,e.clientWidth*.96,e.clientHeight*.94,ra),s=Math.floor(Math.min(s0,m*(+e.dataset.max||.62)));e.style.setProperty("--s",s+"px");e.style.setProperty("--ra",ra+"px");e.style.paddingInline=Math.max(0,(e.clientWidth-c*s-(c-1)*ra)/2-1)+"px"}
 // n okvira u c kolona, nepotpun zadnji red ide u sredinu
 function resetka(p,n,c){const o=n%c;p.style.gridTemplateColumns=`repeat(${c*2},minmax(0,1fr))`;p.style.gridAutoRows="minmax(0,1fr)";[...p.children].forEach((x,i)=>x.style.gridColumn=(o&&i===n-o?`${c-o+1} / `:"")+"span 2")}
+// broj kolona tako da sve pločice stanu što veće, zadnji red u sredini
+function popuni(p,om){const n=p.children.length,W=p.clientWidth,H=p.clientHeight,ra=10;let naj=[1,0];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=(W-ra*(c-1))/c,h=(H-ra*(r-1))/r,q=Math.min(w/om,h)*(n%c?.93:1);if(q>naj[1])naj=[c,q]}
+ const c=naj[0],r=Math.ceil(n/c),h=(H-ra*(r-1))/r,w=(W-ra*(c-1))/c;resetka(p,n,c);p.style.setProperty("--i",Math.min(h*.56,w*.62)+"px");p.style.setProperty("--f",Math.min(h*.17,w*.125)+"px");p.style.setProperty("--v",Math.min(h,w)+"px")}
 const RO=new ResizeObserver(l=>l.forEach(x=>x.target.isConnected?uklopi(x.target):RO.unobserve(x.target)));
 const uk=(k=document)=>$$(".uk",k).forEach(e=>{uklopi(e);RO.observe(e)});
 const uspravno=()=>innerHeight>innerWidth;
 let PONOVI=null,rt=0,zadW=innerWidth,zadH=innerHeight;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth===zadW&&innerHeight===zadH)return;zadW=innerWidth;zadH=innerHeight;if(PONOVI&&!$(".zav"))PONOVI()},180)});
 let ciscenje=[],EP=0;const naKraju=f=>ciscenje.push(f);
-function ekran(html,cls=""){EP++;PONOVI=null;ciscenje.forEach(f=>{try{f()}catch(e){}});ciscenje=[];$$(".konf,.leteca").forEach(x=>x.remove());Zvuk.stani();document.body.className=D?"w"+D.nivo:"";APP.innerHTML=`<div class="pog ${cls}">${html}</div>`;return APP.firstElementChild}
+function ekran(html,cls=""){EP++;PONOVI=null;ciscenje.forEach(f=>{try{f()}catch(e){}});ciscenje=[];$$(".konf,.leteca").forEach(x=>x.remove());Zvuk.stani();document.body.className=D?"w"+D.nivo:"";bojeEkrana();APP.innerHTML=`<div class="pog ${cls}">${html}</div>`;return APP.firstElementChild}
+// boje koje je dijete izabralo (Moj izgled > Boje)
+const TEME={svijet:null,nebo:["#e3f3ff","#bfe0fb","#9fcef5"],trava:["#e9f8df","#c4eaa9","#a4da83"],sunce:["#fff6d6","#ffe58f","#ffd35c"],roza:["#ffeaf4","#ffc9e1","#ffaad0"],lila:["#f0eafd","#d8caf7","#c1adf0"],breskva:["#fff0e3","#ffd3b0","#ffba85"],menta:["#e0f8f2","#b2ebdb","#8adcc5"],koral:["#ffeceb","#ffc8c4","#ffaaa4"],biser:["#f6f7fb","#dfe5f0","#c8d2e3"]};
+function bojeEkrana(){const t=D&&TEME[D.tema],b=document.body.style;["--nebo","--tlo","--tlo2"].forEach((v,i)=>t?b.setProperty(v,t[i]):b.removeProperty(v))}
 const brda=`<svg class="brda" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 20 420 60 640 110C860 160 1040 40 1200 80V300H0Z" fill="var(--tlo)"/><path d="M0 220C260 120 520 200 760 190C960 180 1080 130 1200 170V300H0Z" fill="var(--tlo2)"/></svg>`;
 const klik=(k,s,f)=>$$(s,k).forEach(b=>b.addEventListener("click",e=>{Zvuk.sfx("klik");f(b,e)}));
 const jabuke=()=>`<div class="jab" aria-label="Jabuke">${slika("jabuka")}<span id="jb">${D.jab}</span></div>`;
@@ -73,17 +81,15 @@ const sljedeci=()=>{const b=SVJ[D.nivo].br;return b.find(n=>!(D.zv[n]||[]).every
 const nivoi=()=>`<div class="nivoi" role="group" aria-label="Težina">${SVJ.map((s,i)=>`<button data-w="${i}" class="${i===D.nivo?"on":""}" aria-pressed="${i===D.nivo}">${s.ozn}</button>`).join("")}</div>`;
 function vDom(poz,novo){const sada=sljedeci(),cilj=sada??SVJ[D.nivo].br[0];
  const k=ekran(`<div class="mapa"><div></div></div>
- <div class="dgore"><button class="pozdrav" data-a="ko" aria-label="Promijeni dijete">${lik(D.lik)}${esc(D.ime)}</button>${nivoi()}<div class="desno">${jabuke()}<button class="dug okr" data-a="rod" aria-label="Za roditelje">${ik("postavke")}</button></div></div>
+ <div class="dgore"><button class="pozdrav" data-a="ko" aria-label="Promijeni dijete">${lik(D.lik)}${esc(D.ime)}</button>${nivoi()}<div class="desno">${jabuke()}<button class="dug okr" data-a="izg" aria-label="Moj izgled: drugar, boje i odjeća">${ik("izgled")}</button><button class="dug okr" data-a="rod" aria-label="Za roditelje">${ik("postavke")}</button></div></div>
  <div class="ddole"><button class="dug zel" data-a="uci">${ik("olovka")}Uči broj ${cilj}</button><button class="dug crv" data-a="igre">${ik("igra")}Igraonica</button><button class="dug pla" data-a="rac">${ik("plus","bi")}Računanje</button><button class="dug lju" data-a="kuca">${ik("kuca")}Kućica</button></div>`);
  $(".mapa>div").innerHTML=Svijet.mapa(D.nivo,D,cilj,innerWidth,innerHeight,$(".dgore").getBoundingClientRect().bottom,$(".ddole").getBoundingClientRect().top);PONOVI=()=>vDom();
  $$(".st",k).forEach(g=>{const f=()=>{Zvuk.sfx("pop");vLekcija(+g.dataset.n)};g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")f()})});
- klik(k,"[data-w]",b=>{D.nivo=+b.dataset.w;spremi();vDom()});klik(k,"[data-a=ko]",()=>vKo());klik(k,"[data-a=rod]",()=>kapija(vRoditelj));klik(k,"[data-a=uci]",()=>vLekcija(cilj));klik(k,"[data-a=igre]",()=>vIgre("igre"));klik(k,"[data-a=rac]",()=>vIgre("racun"));klik(k,"[data-a=kuca]",vKuca);
+ klik(k,"[data-w]",b=>{D.nivo=+b.dataset.w;spremi();vDom()});klik(k,"[data-a=ko]",()=>vKo());klik(k,"[data-a=rod]",()=>kapija(vRoditelj));klik(k,"[data-a=uci]",()=>vLekcija(cilj));klik(k,"[data-a=igre]",()=>vIgre("igre"));klik(k,"[data-a=rac]",()=>vIgre("racun"));klik(k,"[data-a=kuca]",()=>vKuca());klik(k,"[data-a=izg]",()=>vIzgled());
  if(odmor())return;if(novo)Zvuk.reci("zdravo")}
 /* ================= SPISAK IGARA ================= */
 function vIgre(v){const I=Object.entries(IGRE).filter(([,g])=>g.v===v),k=ekran(`${brda}<div class="gore">${nazad("mapa")}<h1>${v==="igre"?"Igraonica":"Računanje"}</h1>${jabuke()}</div><div style="display:grid;justify-content:center;flex:none">${nivoi()}</div><div class="plocice">${I.map(([id,g],i)=>`<button class="plo" data-g="${id}" style="background:${["#e2483f","#2f7de1","#1f8f59","#cf6500","#7a4fd0","#0a7f93","#d63384"][i%7]}"><i>${ik(g.ik)}</i>${g.ime}</button>`).join("")}</div>`);
- // broj kolona tako da sve pločice stanu, zadnji red u sredini
- const p=$(".plocice"),n=I.length,W=p.clientWidth,H=p.clientHeight,ra=12;let naj=[1,0];for(let c=1;c<=n;c++){const r=Math.ceil(n/c),w=(W-ra*(c-1))/c,h=(H-ra*(r-1))/r,q=Math.min(w/1.12,h)*(n%c?.93:1);if(q>naj[1])naj=[c,q]}
- const c=naj[0],r=Math.ceil(n/c),h=(H-ra*(r-1))/r,w=(W-ra*(c-1))/c;resetka(p,n,c);p.style.setProperty("--i",Math.min(h*.56,w*.62)+"px");p.style.setProperty("--f",Math.min(h*.17,w*.125)+"px");
+  popuni($(".plocice"),1.12);
  klik(k,"[data-a=nazad]",()=>vDom());klik(k,"[data-w]",b=>{D.nivo=+b.dataset.w;spremi();vIgre(v)});klik(k,"[data-g]",b=>vIgra(b.dataset.g));PONOVI=()=>vIgre(v)}
 
 /* ================= LEKCIJA ZA JEDAN BROJ ================= */
@@ -134,29 +140,13 @@ function prozor(h){const e=document.createElement("div");e.className="zav";e.inn
 function prijedlogNivoa(){const s=SVJ[D.nivo+1];D.pred=D.ukupno;D.niz=[];spremi();const e=prozor(`${brojko({n:s.max,mood:"slavi",kapa:"sesir"})}<h2>Znaš već mnogo!</h2><p>Idemo u novi svijet: <b>${s.ime}</b>, brojevi ${s.ozn}?</p><div class="tipke"><button class="dug" data-a="ne">Ostani ovdje</button><button class="dug zel" data-a="da">Idemo!</button></div>`);Zvuk.reci("nivo");klik(e,"[data-a=ne]",()=>vDom());klik(e,"[data-a=da]",()=>{D.nivo++;spremi();vDom()})}
 const vrijemeZaNivo=()=>D.nivo<3&&D.niz.length>=24&&preciznost()>=.88&&D.ukupno-D.pred>=25;
 
-/* ================= KUĆICA ================= */
-function vKuca(nova){
- const st=Object.entries(KUCA).filter(([k])=>D.kuca.includes(k));const red=["lampice","slikaz","sat","polica","tepih","lampa","fotelja","biljka","sto","medo","lopta"];st.sort((a,b)=>red.indexOf(a[0])-red.indexOf(b[0]));
- const kb=()=>{const e=$(".sobaw"),om=e.clientWidth/e.clientHeight,up=om<.95,[bw,bh]=up?[640,900]:[1000,560],pod=up?640:400,vw=Math.max(bw,bh*om),vh=vw/om,x0=(bw-vw)/2,y0=(bh-vh)*.45,xy=n=>up?KUCA_U[n]:[KUCA[n].x,KUCA[n].y];
-  const L=-1200,B=pod+1200,red=Array.from({length:7},(_,i)=>pod+i*(40+i*7));
-  const soba=`<rect x="${L}" y="-1200" width="3600" height="${pod+1200}" fill="#ffe3bd" stroke="none"/>${Array.from({length:45},(_,i)=>`<path d="M${L+i*80+20} -1200V${pod}" stroke="#ffd6a0" stroke-width="22"/>`).join("")}<path d="M${L} ${pod}H2400V${B}H${L}Z" fill="#d79a62"/><path d="${red.slice(1).map((y,i)=>`M${L} ${y}H2400`+Array.from({length:13},(_,q)=>`M${L+q*300+(i%2)*140} ${red[i]}V${y}`).join("")).join("")}" stroke="#b97f4a" stroke-width="3"/><path d="M${L} ${pod-12}H2400V${pod+4}H${L}Z" fill="#fff"/>
-  <g transform="translate(${up?"36 116) scale(.95":"70 110"})"><circle cx="80" cy="75" r="78" fill="#bde0fe"/><path d="M4 100C40 80 70 92 90 100C110 88 136 86 156 98C146 132 116 152 80 153C44 152 14 132 4 100Z" fill="#7ed957"/><circle cx="116" cy="46" r="16" fill="#ffc93c"/><path d="M80 -3V153M2 75H158"/><circle cx="80" cy="75" r="78"/><rect x="-10" y="148" width="180" height="15" rx="6" fill="#fff"/></g>
-  <g transform="translate(${up?"262 476":"330 236"})"><path d="M0 164V66C0 -14 120 -14 120 66V164Z" fill="#8a5a3b"/><path d="M14 164V68C14 6 106 6 106 68V164" fill="#a5714a"/><circle cx="92" cy="100" r="6" fill="#ffc93c"/><circle cx="60" cy="56" r="17" fill="#bde0fe"/></g>`;
-  e.innerHTML=svg(`${x0} ${y0} ${vw} ${vh}`,sg(soba+st.map(([n,q])=>`<g class="stvar ${n===nova?"nova":""}" data-s="${n}" transform="translate(${xy(n).join(" ")})${up&&n==="lampice"?" scale(.7)":""}"><g>${q.s}</g></g>`).join(""),4)+`<svg class="bz" x="${up?224:414}" y="${up?592:256}" width="${up?200:190}" height="${up?234:222}" overflow="visible">${brojko({mood:nova?"slavi":"sretan",kapa:D.kapa,jabuke:Math.min(3,D.jab)})}</svg>`,"soba");
-  $$(".stvar",e).forEach(g=>g.onclick=()=>{g.classList.remove("ples");void g.getBoundingClientRect();g.classList.add("ples");Zvuk.sfx("sjaj")});$(".bz").onclick=()=>{Zvuk.sfx("skok");$(".bz .brojko").classList.toggle("slavi")}};
- const k=ekran(`${brda}<div class="gore">${nazad("mapa")}<h1>Brojkova kućica</h1>${jabuke()}</div><div class="kucb"><div class="sobaw"></div>
- <div class="trgo">${Object.entries(KUCA).sort((a,b)=>a[1].c-b[1].c).map(([n,q])=>({n,q,t:"kuca",ima:D.kuca.includes(n)})).concat(Object.entries(KAPE).map(([n,q])=>({n,q,t:"kape",ima:D.kape.includes(n)}))).sort((a,b)=>a.ima-b.ima||a.q.c-b.q.c).map(({n,q,t,ima})=>`<button class="roba ${ima?"ima":q.c>D.jab?"skupo":""}" data-t="${t}" data-n="${n}"><svg data-fit viewBox="0 0 100 70">${sg(q.s,4)}</svg>${q.ime}<span>${ima?(t==="kape"?(D.kapa===n?"Skini":"Stavi"):ik("kvacica")):q.c+slika("jabuka")}</span></button>`).join("")}</div></div>`);kb();PONOVI=()=>{const x=$(".trgo").scrollLeft;vKuca("-");$(".trgo").scrollLeft=x};
- $$("[data-fit]",k).forEach(s=>{const b=s.firstElementChild.getBBox();s.setAttribute("viewBox",`${b.x-5} ${b.y-5} ${b.width+10} ${b.height+10}`)});
- klik(k,"[data-a=nazad]",()=>vDom());
- $$(".roba",k).forEach(b=>b.onclick=async()=>{const{t,n}=b.dataset,q=(t==="kuca"?KUCA:KAPE)[n];if(D[t].includes(n)){if(t==="kape"){D.kapa=D.kapa===n?"":n;spremi();const x=$(".trgo").scrollLeft;vKuca("-");$(".trgo").scrollLeft=x;Zvuk.sfx("pop")}else{const g=$(`.stvar[data-s=${n}]`);g&&g.onclick()}return}
-  if(q.c>D.jab){b.classList.remove("tresi");b.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:120,iterations:3});Zvuk.sfx("krivo");Zvuk.reci("malo_jabuka");return}
-  // kupovina = brojanje jabuka naglas
-  k.style.pointerEvents="none";PONOVI=null;const ep=EP;for(let i=1;i<=q.c;i++){D.jab--;$("#jb").textContent=D.jab;Zvuk.sfx("broji",i-1);await Zvuk.reci("n"+i);if(ep!==EP){D.jab-=q.c-i;break}}
-  D[t].push(n);if(t==="kape")D.kapa=n;spremi();if(ep!==EP)return;vKuca(n);konfete(14);Zvuk.sfx("kraj");Zvuk.reci("kupljeno")});
- if(!nova)Zvuk.reci("kucica")}
-
 /* ================= RODITELJI ================= */
-function kapija(f){const a=12+sl(7),b=6+sl(3),e=prozor(`<h2>Za roditelje</h2><p>Koliko je <b>${a} × ${b}</b>?</p><input id="kp" type="text" inputmode="numeric" autocomplete="off" aria-label="Odgovor" style="font:800 34px Baloo;width:150px;text-align:center;border:3px solid #cfdbea;border-radius:18px;padding:8px"><div class="tipke"><button class="dug" data-a="ne">Nazad</button><button class="dug zel" data-a="da">Uđi</button></div>`);const i=$("#kp"),pr=()=>{if(+i.value===a*b){e.remove();f()}else{i.value="";i.placeholder="?";Zvuk.sfx("krivo")}};i.focus();i.onkeydown=x=>x.key==="Enter"&&pr();$("[data-a=ne]",e).onclick=()=>e.remove();$("[data-a=da]",e).onclick=pr}
+// brava za roditelje: vlastita tipkovnica, pa ne zavisi od tastature tableta
+function kapija(f){let a,b,v="",g=0;const e=prozor(`<h2>Za roditelje</h2><p id="kq"></p><div id="kp" class="unos" role="status" aria-live="polite"></div><div class="brojevi">${[1,2,3,4,5,6,7,8,9,"x",0,"ok"].map(x=>`<button data-x="${x}" ${x==="ok"?'class="da" aria-label="Uđi"':x==="x"?'aria-label="Obriši"':""}>${x==="ok"?ik("kvacica"):x==="x"?ik("nazad"):x}</button>`).join("")}</div><button class="dug" data-a="ne">Nazad</button>`);e.classList.add("brava");
+ const cr=()=>$("#kp").textContent=v||"\u00a0",novo=()=>{a=6+sl(4);b=3+sl(7);$("#kq").innerHTML=`Koliko je <b>${a} × ${b}</b>?`;v="";cr()},van=()=>{removeEventListener("keydown",tip);e.remove()};
+ const x=q=>{if(!e.isConnected)return van();if(q==="ok"){if(!v)return;if(+v===a*b){van();f();return}Zvuk.sfx("krivo");tresi($(".kart",e));if(++g>=3){g=0;novo()}else{v="";cr()}$("#kq").innerHTML=`Nije tačno. Koliko je <b>${a} × ${b}</b>?`;return}Zvuk.sfx("klik");v=q==="x"?v.slice(0,-1):(v+q).slice(0,3);cr()};
+ const tip=q=>{if(!e.isConnected)return van();if(/^[0-9]$/.test(q.key))x(q.key);else if(q.key==="Backspace")x("x");else if(q.key==="Enter"){q.preventDefault();x("ok")}else if(q.key==="Escape")van()};addEventListener("keydown",tip);
+ $$("[data-x]",e).forEach(d=>d.onclick=()=>x(d.dataset.x));$("[data-a=ne]",e).onclick=van;novo();document.activeElement&&document.activeElement.blur()}
 function vRoditelj(id){const d=S.djeca.find(x=>x.id===id)||D||S.djeca[0],moj=D;
  const min=Object.entries(d.vr).sort().slice(-7),sedm=min.reduce((a,[,v])=>a+v,0)/60|0,svl=n=>{const q=d.num[n];if(!q||q.d+q.l===0)return"";const p=q.d/(q.d+q.l);return q.d>=3&&p>=.8?"s3":p>=.5?"s2":"s1"};
  const teski=Object.entries(d.num).filter(([n])=>["s1","s2"].includes(svl(n))).sort((a,b)=>b[1].l-a[1].l).slice(0,6).map(x=>x[0]);const krune=SVJ.flatMap(s=>s.br).filter(n=>d.zv[n]&&d.zv[n].every(Boolean)).length;

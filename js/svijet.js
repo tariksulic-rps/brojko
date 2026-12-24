@@ -65,7 +65,7 @@ const Svijet=(()=>{
    return `<g class="st${n===sada?" sada":""}" data-n="${n}" tabindex="0" role="button" aria-label="Broj ${n}" transform="translate(${x} ${y}) scale(${v})"><ellipse cy="64" rx="70" ry="13" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(stan[w](n,kr?"#e0a100":bojaBroja(w===3?n/10:n)),4.500)}</g>${kr?`<g transform="translate(-32 ${w===1?-140:w===0?-128:-104})">${sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L56 42Z" fill="#ffc93c"/><circle cx="32" cy="28" r="4" fill="#f2564d"/>`,4)}</g>`:""}<g transform="translate(0 88)">${z.map((q,k)=>`<circle cx="${-27+k*18}" r="6.500" fill="${q?"#ffc93c":"#fff"}" stroke="${INK}" stroke-width="2.500"/>`).join("")}</g></g>`}).join("");
   const si=S.br.indexOf(sada),[bx,by]=P[Math.max(0,si)],mali=w===2;
   const desno=up&&!mali&&bx<400,bw=mali?(up?104:112):138,X=desno?bx+74:bx-(mali?(up?138:150):178);
-  const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada,kapa:d.kapa})}</svg>`:"";
+  const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada})}</svg>`:"";
   // vidni okvir se prilagodi ekranu: ništa se ne siječe, nebo i trava se produže
   const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?130:104)*k0,dy=Math.max(...P.map(p=>p[1]))+100*k0;let vb,sc;
   if(up){const s0=Math.min(W/800,(DN-VR)/(dy-gy)),vw=W/s0,vh=H/s0;vb=[400-vw/2,(gy+dy)/2-(VR+DN)/2/s0,vw,vh];

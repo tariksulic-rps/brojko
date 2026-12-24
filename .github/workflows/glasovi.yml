@@ -8,6 +8,10 @@ on:
         type: choice
         options: [vesna, eleven]
         default: vesna
+      samo:
+        description: "Samo ovi glasovi, odvojeni zarezom (prazno = svi)"
+        type: string
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -23,7 +27,8 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GLAS: ${{ inputs.glas }}
-        run: python glasovi.py "$GLAS"
+          SAMO: ${{ inputs.samo }}
+        run: python glasovi.py "$GLAS" ${SAMO:+"samo=$SAMO"}
       - name: Sačuvaj
         env:
           GLAS: ${{ inputs.glas }}

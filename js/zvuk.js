@@ -37,6 +37,7 @@ const Zvuk=(()=>{
   voz:()=>{[0,.45].forEach(t=>{ton(622,t,.35,"triangle",.5);ton(740,t,.35,"triangle",.5)})},
   raketa:()=>sum(2.2,1.6,300,2400),kocka:()=>[0,.09,.18,.3,.44].forEach(t=>ton(180+Math.random()*160,t,.05,"square",.4)),
   mljac:()=>[0,.18,.36].forEach(t=>ton(240,t,.1,"sawtooth",.35,150)),sjaj:()=>[1047,1319,1568,2093].forEach((f,i)=>ton(f,i*.06,.3,"sine",.4)),
+  opruga:()=>ton(180,0,.22,"triangle",.6,420),zvono:()=>{ton(1175,0,.7,"sine",.7);ton(2350,0,.4,"sine",.25)},pljusak:()=>{sum(.5,1.1,2600,500);ton(500,.05,.2,"sine",.3,900)},kuc:()=>[0,.17,.34].forEach(t=>ton(190,t,.08,"square",.5,110)),kuha:()=>[0,.2,.45,.6,.9,1.1,1.35].forEach(t=>ton(320+Math.random()*200,t,.1,"sine",.35,640)),nota:n=>{ton(523*Math.pow(2,(n||0)/12),0,.28,"triangle",.6);if((n||0)%4===0)ton(131,0,.12,"square",.3)},
   dobos:()=>ton(140,0,.12,"sine",1,60)
  };
  const sfx=(n,a)=>{try{E[n]&&E[n](a)}catch(e){}};
