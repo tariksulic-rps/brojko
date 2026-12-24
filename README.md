@@ -12,7 +12,8 @@ Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilag
 - **Lekcija za svaki broj:** upoznaj, broji, piši (vođeno pa samostalno), pokaži šta znaš. Na kraju zlatna kruna.
 - **12 igara:** Nahrani Brojka, Koliko ih ima?, Krijesnice, Vozić, Žabac skače, Gladni krokodil, Raketa, Spoji tačke, Prodavnica, Ljestve i tobogani (jedan ili dva igrača), Parovi, Piši na tabli.
 - **Računanje na svakom nivou:** sabiranje, oduzimanje, množenje, dijeljenje i Velika trka.
-- **Kućica:** osvojene jabuke se troše na namještaj i kape, a kupovina je opet brojanje.
+- **Kućica za slobodnu igru:** dnevna soba, kuhinja, spavaća soba i dvorište. Brojko i drugar hodaju, sve se može dodirnuti, pomjeriti i koristiti. Stvari se kupuju osvojenim jabukama.
+- **Moj izgled** (dugme pored postavki, bez brave): dijete samo bira drugara, boje i odjeću.
 - **Za roditelje** (zaštićeno računom): napredak po brojevima i operacijama, dnevno vrijeme, zvuk, sigurnosna kopija.
 
 Napredak se sprema samo na uređaju na kojem se igra. Za prenos na drugi uređaj koristi *Sigurnosna kopija*.
@@ -33,7 +34,8 @@ Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), 
 | `js/pisanje.js` | pisanje prstom i prepoznavanje cifara |
 | `js/igre.js` | sve igre i računanje |
 | `css/stil.css` | izgled; dio RASPORED određuje veličine za sve ekrane |
-| `js/app.js` | profili, lekcije, kućica, roditelji |
+| `js/app.js` | profili, lekcije, roditelji |
+| `js/kuca.js` | kućica, stvari i njihove radnje, Moj izgled |
 | `js/zvuk.js` | glasovi, zvučni efekti, muzika |
 
 Poslije svake izmjene pokreni `python alati/sw.py`, da tableti preuzmu novu verziju.
