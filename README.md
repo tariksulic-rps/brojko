@@ -11,14 +11,16 @@ Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilag
 ## Šta ima
 - **Više djece, svako svoj profil:** ime, drugar, nivo, jabuke, krune i napredak.
 - **Četiri svijeta:** Šuma (do 5), Livada (do 10), Planina (do 20), Svemir (do 100). Ništa nije zaključano.
-- **Lekcija za svaki broj:** upoznaj, broji, piši (vođeno pa samostalno), pokaži šta znaš. Na kraju zlatna kruna.
+- **Današnji put:** oko 10 minuta dnevno: ponavljanje, novi broj, igra, računanje ili nova tema, pa poklon. Teški brojevi se sami vraćaju.
+- **Lekcija za svaki broj od 0 do 100:** upoznaj, broji, piši (vođeno pa samostalno), pokaži šta znaš. Na kraju zlatna kruna.
 - **12 igara:** Nahrani Brojka, Koliko ih ima?, Krijesnice, Vozić, Žabac skače, Gladni krokodil, Raketa, Spoji tačke, Prodavnica, Ljestve i tobogani (jedan ili dva igrača), Parovi, Piši na tabli.
 - **Računanje na svakom nivou:** sabiranje, oduzimanje, množenje, dijeljenje i Velika trka.
+- **Oko nas:** oblici, sat, novac (KM) i 46 priča sa brojevima koje glas čita.
 - **Kućica za slobodnu igru:** dnevna soba, kuhinja, spavaća soba i dvorište. Brojko i drugar hodaju, sve se može dodirnuti, pomjeriti i koristiti. Stvari se kupuju osvojenim jabukama.
 - **Moj izgled** (dugme pored postavki, bez brave): dijete samo bira drugara, boje i odjeću.
-- **Za roditelje** (zaštićeno računom): napredak po brojevima i operacijama, dnevno vrijeme, zvuk, sigurnosna kopija.
+- **Za roditelje** (zaštićeno računom): napredak po brojevima i operacijama, sedmični izvještaj sa savjetom, dnevno vrijeme, zvuk, sigurnosna kopija.
 
-Napredak se sprema samo na uređaju na kojem se igra. Za prenos na drugi uređaj koristi *Sigurnosna kopija*.
+Napredak se sprema samo na uređaju na kojem se igra. Za prenos na drugi uređaj koristi *Sigurnosna kopija*: Pošalji kopiju na jednom, Vrati kopiju na drugom. Uređaj sam čuva i zadnjih 7 dnevnih stanja.
 
 ## Glasovi
 Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), a snimke su u folderu `a`.
@@ -35,7 +37,10 @@ Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), 
 | `js/svijet.js` | mape četiri svijeta |
 | `js/pisanje.js` | pisanje prstom i prepoznavanje cifara |
 | `js/mreza.js` | mala neuronska mreža za prepoznavanje rukom pisanih cifara |
-| `js/igre.js` | sve igre i računanje |
+| `js/igre.js` | igre i računanje |
+| `js/skola.js` | Oko nas: oblici, sat, novac, priče |
+| `js/put.js` | današnji put, ponavljanje, sedmični izvještaj, kopije |
+| `js/start.js` | pokretanje i nove verzije (učitava se zadnji) |
 | `css/stil.css` | izgled; dio RASPORED određuje veličine za sve ekrane |
 | `js/app.js` | profili, lekcije, roditelji |
 | `js/kuca.js` | kućica, stvari i njihove radnje, Moj izgled |

@@ -5,6 +5,8 @@ const SVJ=[
  {max:20,ime:"Planina",ozn:"do 20",br:[11,12,13,14,15,16,17,18,19,20],p:[[170,590],[350,590],[530,590],[710,590],[890,590],[1060,570],[1190,440],[1000,410],[800,400],[600,390]]},
  {max:100,ime:"Svemir",ozn:"do 100",br:[30,40,50,60,70,80,90,100],p:[[180,560],[350,400],[530,560],[700,400],[870,560],[1010,390],[1170,560],[1260,360]]}
 ];
+// Svemir: prvo desetice, pa svi brojevi između. Planeta 30 vodi na brojeve 21 do 30.
+SVJ[3].sve=[...SVJ[3].br,...Array.from({length:80},(_,i)=>21+i).filter(n=>n%10)];
 const Svijet=(()=>{
  const sluc=s=>()=>(s=(s*16807)%2147483647)/2147483647;
  const jela=(x,y,s,c="#25a368")=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="-10" width="18" height="34" fill="#8a5a3b"/><path d="M0 -150L44 -84H26L58 -36H34L68 8H-68L-34 -36H-58L-26 -84H-44Z" fill="${c}"/><path d="M-20 -60L-8 -52M10 -100L16 -92M14 -20L28 -14" stroke="#fff" opacity=".45"/></g>`;
@@ -62,12 +64,12 @@ const Svijet=(()=>{
  function mapa(w,d,sada,W,H,VR,DN){ // VR i DN: donja ivica gornje trake i gornja ivica dugmadi, u pikselima
  const S=SVJ[w],r=sluc(77+w*13),om=W/H,up=om<.86,P=up?UP[w]:S.p,k0=up?1:w===2?.82:1;
   const st=S.br.map((n,i)=>{const [x,y]=P[i],z=d.zv[n]||[0,0,0,0],kr=z.every(Boolean),v=up&&w===2?.95:k0;
-   return `<g class="st${n===sada?" sada":""}" data-n="${n}" tabindex="0" role="button" aria-label="Broj ${n}" transform="translate(${x} ${y}) scale(${v})"><ellipse cy="64" rx="70" ry="13" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(stan[w](n,kr?"#e0a100":bojaBroja(w===3?n/10:n)),4.500)}</g>${kr?`<g transform="translate(-32 ${w===1?-140:w===0?-128:-104})">${sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L56 42Z" fill="#ffc93c"/><circle cx="32" cy="28" r="4" fill="#f2564d"/>`,4)}</g>`:""}<g transform="translate(0 88)">${z.map((q,k)=>`<circle cx="${-27+k*18}" r="6.500" fill="${q?"#ffc93c":"#fff"}" stroke="${INK}" stroke-width="2.500"/>`).join("")}</g></g>`}).join("");
+   return `<g class="st${n===sada?" sada":""}" data-n="${n}" tabindex="0" role="button" aria-label="Broj ${n}" transform="translate(${x} ${y}) scale(${v})"><ellipse cy="64" rx="70" ry="13" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(stan[w](n,kr?"#e0a100":bojaBroja(w===3?n/10:n)),4.500)}</g>${kr?`<g transform="translate(-32 ${w===1?-140:w===0?-128:-104})">${sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L56 42Z" fill="#ffc93c"/><circle cx="32" cy="28" r="4" fill="#f2564d"/>`,4)}</g>`:""}<g transform="translate(0 88)">${w===3?`<rect x="-30" y="-13" width="60" height="26" rx="13" fill="#fff" stroke="${INK}" stroke-width="2.500"/>`+T(Array.from({length:10},(_,i)=>n-i).filter(q=>d.zv[q]&&d.zv[q].every(Boolean)).length+"/10",7,20,INK):z.map((q,k)=>`<circle cx="${-27+k*18}" r="6.500" fill="${q?"#ffc93c":"#fff"}" stroke="${INK}" stroke-width="2.500"/>`).join("")}</g></g>`}).join("");
   const si=S.br.indexOf(sada),[bx,by]=P[Math.max(0,si)],mali=w===2;
   const desno=up&&!mali&&bx<400,bw=mali?(up?104:112):138,X=desno?bx+74:bx-(mali?(up?138:150):178);
   const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada})}</svg>`:"";
   // vidni okvir se prilagodi ekranu: ništa se ne siječe, nebo i trava se produže
-  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?130:104)*k0,dy=Math.max(...P.map(p=>p[1]))+100*k0;let vb,sc;
+  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?130:104)*k0,dy=Math.max(...P.map(p=>p[1]))+(w===3?116:100)*k0;let vb,sc;
   if(up){const s0=Math.min(W/800,(DN-VR)/(dy-gy)),vw=W/s0,vh=H/s0;vb=[400-vw/2,(gy+dy)/2-(VR+DN)/2/s0,vw,vh];
    const uk=UK[w];sc=`<rect x="-900" y="-1600" width="2600" height="1900" fill="${NEBO[w]}" stroke="none"/><g transform="translate(-300 ${[-70,-60,-50,40][w]})">${poz[w](r,"")}</g><rect x="-900" y="${w===3?742:700}" width="2600" height="2400" fill="${w===3?"#5a3f9e":TLO[w]}" stroke="none"/>${w===3?Array.from({length:70},()=>`<circle cx="${r()*1300-250}" cy="${780+r()*900}" r="${1.5+r()*3}" fill="#fff" stroke="none"/>`).join("")+`<path d="M-600 1330C0 1270 700 1330 1500 1270V2600H-600Z" fill="#8f7be0"/>`:""}${staza(P,...PUT[w])}${uk.length?Array.from({length:9},(_,i)=>{const L=i%2,x=L?690+r()*50:20+r()*60,y=700+i*70;return P.some(([a,b])=>Math.hypot(a-x,b-y)<120)?"":`<g transform="translate(${x} ${y}) scale(.8)">${OBJ[uk[i%uk.length]]}</g>`}).join(""):""}`}
   else{const s0=W/1400,vh=H/s0;vb=[0,(gy+dy)/2-(VR+DN)/2/s0,1400,vh];

@@ -128,6 +128,14 @@ const KUCA_U={tepih:[170,770],slikaz:[236,118],lampa:[168,410],sat:[410,112],bil
 
 /* ---------- IKONE ---------- */
 const IK={
+ put:`<path d="M14 58C44 56 52 46 32 40C12 34 18 22 42 22" stroke-width="13"/><path d="M14 58C44 56 52 46 32 40C12 34 18 22 42 22" stroke="#ffe6a3" stroke-width="7"/><path d="M42 24V4" stroke-width="5"/><path d="M42 4L60 10L42 17Z" fill="#f2564d"/>`,
+ poklon:`<rect x="10" y="28" width="44" height="30" rx="4" fill="#f15bb5"/><rect x="6" y="18" width="52" height="13" rx="4" fill="#ff9fd0"/><path d="M27 18H37V58H27Z" fill="#ffc93c"/><path d="M32 18C20 18 14 12 18 7C23 2 31 8 32 18C33 8 41 2 46 7C50 12 44 18 32 18Z" fill="#ffc93c"/>`,
+ svijet:`<circle cx="32" cy="32" r="26" fill="#8ecbff"/><path d="M12 18C20 14 28 16 28 24C28 30 20 30 20 38C18 44 12 44 7 38C5 30 8 22 12 18ZM38 8C48 10 56 20 57 30C52 34 46 30 42 26C38 22 34 14 38 8ZM34 40C42 36 50 40 48 48C44 54 38 58 34 57C30 52 30 44 34 40Z" fill="#7ed957"/>`,
+ sat:`<path d="M18 52L12 60M46 52L52 60" stroke-width="6"/><circle cx="14" cy="12" r="8" fill="#ffc93c"/><circle cx="50" cy="12" r="8" fill="#ffc93c"/><circle cx="32" cy="34" r="24" fill="#fff"/><path d="M32 34V18" stroke="#2f7de1" stroke-width="5"/><path d="M32 34L42 40" stroke="#f2564d" stroke-width="6"/><circle cx="32" cy="34" r="3" fill="${INK}"/>`,
+ oblici:`<circle cx="18" cy="18" r="13" fill="#f2564d"/><rect x="35" y="6" width="24" height="24" rx="2" fill="#2f7de1"/><path d="M18 36L33 60H3Z" fill="#ffc93c"/><path d="M47 35L59 44L54 58H40L35 44Z" fill="#25a368"/>`,
+ novcanik:`<path d="M6 20C6 14 10 12 14 12H48V22H14" fill="#a5714a"/><rect x="6" y="20" width="52" height="36" rx="7" fill="#c68b59"/><path d="M42 32H60V44H42C36 44 36 32 42 32Z" fill="#ffc93c"/><circle cx="45" cy="38" r="2.500" fill="${INK}"/>`,
+ prica:`<path d="M32 16C24 8 12 8 5 11V52C12 49 24 49 32 57C40 49 52 49 59 52V11C52 8 40 8 32 16Z" fill="#fff"/><path d="M32 16V57"/><circle cx="18" cy="26" r="6" fill="#f2564d"/><path d="M12 40H24M40 22H52M40 31H52M40 40H48" stroke-width="3"/>`,
+ ponovi:`<path d="M50 24C44 10 24 8 15 20M14 40C20 54 40 56 49 44" stroke-width="7"/><path d="M52 8V26H34ZM12 56V38H30Z" fill="#ffc93c"/>`,
  zvuk:`<path d="M10 24H20L34 12V52L20 40H10Z" fill="#fff"/><path d="M42 24C46 28 46 36 42 40M49 17C57 25 57 39 49 47"/>`,
  nazad:`<path d="M40 14L22 32L40 50" stroke-width="7"/>`,
  mapa:`<path d="M6 16L24 8L40 16L58 8V48L40 56L24 48L6 56Z" fill="#fff"/><path d="M24 8V48M40 16V56"/><path d="M12 40C18 30 22 40 30 32C36 26 42 34 50 24" stroke="#f2564d" stroke-dasharray="4 5"/>`,
