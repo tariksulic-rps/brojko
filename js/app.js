@@ -32,6 +32,8 @@ function ekran(html,cls=""){EP++;PONOVI=null;ciscenje.forEach(f=>{try{f()}catch(
 // boje koje je dijete izabralo (Moj izgled > Boje)
 const TEME={svijet:null,nebo:["#e3f3ff","#bfe0fb","#9fcef5"],trava:["#e9f8df","#c4eaa9","#a4da83"],sunce:["#fff6d6","#ffe58f","#ffd35c"],roza:["#ffeaf4","#ffc9e1","#ffaad0"],lila:["#f0eafd","#d8caf7","#c1adf0"],breskva:["#fff0e3","#ffd3b0","#ffba85"],menta:["#e0f8f2","#b2ebdb","#8adcc5"],koral:["#ffeceb","#ffc8c4","#ffaaa4"],biser:["#f6f7fb","#dfe5f0","#c8d2e3"]};
 function bojeEkrana(){const t=D&&TEME[D.tema],b=document.body.style;["--nebo","--tlo","--tlo2"].forEach((v,i)=>t?b.setProperty(v,t[i]):b.removeProperty(v))}
+// nova verzija aplikacije (vidi kraj igre.js)
+let NOVA=false;function novaVerzija(){if(!NOVA||$(".zav")||!$(".ko,.mapa,.nv"))return;const i=$("#ime");if(i&&i.value)return;try{D&&sessionStorage.setItem("brojko-ja",D.id)}catch(e){}NOVA=false;location.reload()}
 const brda=`<svg class="brda" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 20 420 60 640 110C860 160 1040 40 1200 80V300H0Z" fill="var(--tlo)"/><path d="M0 220C260 120 520 200 760 190C960 180 1080 130 1200 170V300H0Z" fill="var(--tlo2)"/></svg>`;
 const klik=(k,s,f)=>$$(s,k).forEach(b=>b.addEventListener("click",e=>{Zvuk.sfx("klik");f(b,e)}));
 const jabuke=()=>`<div class="jab" aria-label="Jabuke">${slika("jabuka")}<span id="jb">${D.jab}</span></div>`;
@@ -86,7 +88,7 @@ function vDom(poz,novo){const sada=sljedeci(),cilj=sada??SVJ[D.nivo].br[0];
  $(".mapa>div").innerHTML=Svijet.mapa(D.nivo,D,cilj,innerWidth,innerHeight,$(".dgore").getBoundingClientRect().bottom,$(".ddole").getBoundingClientRect().top);PONOVI=()=>vDom();
  $$(".st",k).forEach(g=>{const f=()=>{Zvuk.sfx("pop");vLekcija(+g.dataset.n)};g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")f()})});
  klik(k,"[data-w]",b=>{D.nivo=+b.dataset.w;spremi();vDom()});klik(k,"[data-a=ko]",()=>vKo());klik(k,"[data-a=rod]",()=>kapija(vRoditelj));klik(k,"[data-a=uci]",()=>vLekcija(cilj));klik(k,"[data-a=igre]",()=>vIgre("igre"));klik(k,"[data-a=rac]",()=>vIgre("racun"));klik(k,"[data-a=kuca]",()=>vKuca());klik(k,"[data-a=izg]",()=>vIzgled());
- if(odmor())return;if(novo)Zvuk.reci("zdravo")}
+ if(NOVA)return novaVerzija();if(odmor())return;if(novo)Zvuk.reci("zdravo")}
 /* ================= SPISAK IGARA ================= */
 function vIgre(v){const I=Object.entries(IGRE).filter(([,g])=>g.v===v),k=ekran(`${brda}<div class="gore">${nazad("mapa")}<h1>${v==="igre"?"Igraonica":"Računanje"}</h1>${jabuke()}</div><div style="display:grid;justify-content:center;flex:none">${nivoi()}</div><div class="plocice">${I.map(([id,g],i)=>`<button class="plo" data-g="${id}" style="background:${["#e2483f","#2f7de1","#1f8f59","#cf6500","#7a4fd0","#0a7f93","#d63384"][i%7]}"><i>${ik(g.ik)}</i>${g.ime}</button>`).join("")}</div>`);
   popuni($(".plocice"),1.12);
@@ -161,6 +163,7 @@ function vRoditelj(id){const d=S.djeca.find(x=>x.id===id)||D||S.djeca[0],moj=D;
  ${[["glas","Glasovi"],["sfx","Zvučni efekti"],["muzika","Tiha muzika"]].map(([a,t])=>`<div class="red2"><span>${t}</span><button class="prek" role="switch" aria-label="${t}" aria-checked="${S.pod[a]}" data-p="${a}"></button></div>`).join("")}
  <div class="red2"><label for="lim">Dnevno vrijeme po djetetu</label><select id="lim">${[[0,"bez ograničenja"],[10,"10 min"],[15,"15 min"],[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"60 min"]].map(([v,t])=>`<option value="${v}" ${v===S.pod.limit?"selected":""}>${t}</option>`).join("")}</select></div>
  ${instalirana()?"":`<h2>Aplikacija</h2>${instDugme()}`}
+ <h2>Verzija</h2><div class="red2"><span>Ova verzija: <b>${VERZIJA}</b></span><a class="mal" style="text-decoration:none;color:inherit" href="osvjezi.html">Preuzmi najnoviju</a></div>
  <h2>Glasovi</h2><p style="margin:0">Dodajte prave snimke umjesto privremenih glasova.</p><a class="mal" style="text-decoration:none;color:inherit;text-align:center" href="glasovi.html">Otvori stranicu za glasove</a>
  <h2>Sigurnosna kopija</h2><div class="tipke" style="justify-content:flex-start"><button class="mal" data-a="sp">Sačuvaj u fajl</button><button class="mal" data-a="vr">Vrati iz fajla</button><input type="file" id="fj" accept=".json,application/json" hidden></div>
  <h2>Profil: ${esc(d.ime)}</h2><div class="tipke" style="justify-content:flex-start"><button class="mal" data-a="im">Promijeni ime</button><button class="mal op2" data-a="re">Počni ispočetka</button><button class="mal op2" data-a="br">Obriši profil</button></div></div></div>`,"skrol rod");

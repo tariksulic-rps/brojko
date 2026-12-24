@@ -6,6 +6,8 @@ Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilag
 
 **Instalacija:** otvori link i dodirni dugme *Instaliraj Brojka* na početnom ekranu igre (ili Za roditelje > Aplikacija). Na Androidu se otvori Chromeov prozor za instalaciju, a na iPadu i iPhoneu igra pokaže korake.
 
+**Nova verzija** se preuzme sama kad se aplikacija otvori uz internet. Ako se ipak vidi stara, otvori https://tariksulic-rps.github.io/brojko/osvjezi.html (napredak ostaje).
+
 ## Šta ima
 - **Više djece, svako svoj profil:** ime, drugar, nivo, jabuke, krune i napredak.
 - **Četiri svijeta:** Šuma (do 5), Livada (do 10), Planina (do 20), Svemir (do 100). Ništa nije zaključano.

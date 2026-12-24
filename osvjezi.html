@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="bs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brojko: nova verzija</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e4f5dd;color:#1d3557;font:22px/1.4 system-ui,sans-serif;text-align:center}main{padding:24px}img{width:140px}a{display:inline-block;margin-top:16px;background:#25a368;color:#fff;padding:14px 34px;border-radius:20px;text-decoration:none;font-weight:700}</style></head>
+<body><main><img src="icons/icon-192.png" alt=""><h1 id="t">Preuzimam novu verziju…</h1><p>Napredak, jabuke i profili ostaju sačuvani.</p><p id="d"></p></main>
+<script>
+(async()=>{const kraj=()=>location.replace("./?n="+Date.now());
+ if(!navigator.onLine){document.getElementById("t").textContent="Nema interneta";document.getElementById("d").innerHTML="Poveži tablet na internet, pa otvori ovu stranicu ponovo.";return}
+ // samo Brojko: "Moja slova" je na istoj adresi i ne smije se dirati
+ try{const s=new URL("./",location.href).href;for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===s)await r.unregister();for(const k of await caches.keys())if(k.startsWith("brojko-"))await caches.delete(k)}catch(e){}
+ document.getElementById("d").innerHTML='<a href="./">Otvori Brojka</a>';setTimeout(kraj,400)})();
+</script></body></html>
