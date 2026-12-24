@@ -131,10 +131,20 @@ function vLekcija(n,kor=0){
 }
 const svgKorpi=x=>`<div class="uk">${slika("korpa").repeat(x/10)}</div>`;
 function pisanjeSam(pl,n,{ep,gotovo,lose}){pl.innerHTML=`<div class="sto"><div id="tb" style="height:100%;display:flex;justify-content:center;max-width:100%"></div></div><div class="tipke"><button class="dug" id="br">${ik("gumica")}Obriši</button><button class="dug" id="du">${ik("lampa")}Pomoć</button><button class="dug zel" id="ok">${ik("kvacica")}Gotovo</button></div>`;
- const t=Pisanje.tabla($("#tb"),n);let pok=0,pomoc=false;$("#br").onclick=()=>{t.brisi();Zvuk.sfx("klik")};$("#du").onclick=()=>{t.duh();pomoc=true;Zvuk.sfx("klik")};
- $("#ok").onclick=async()=>{if(t.prazno()){Zvuk.reci("g_pisi","n"+n);return}const r=t.provjeri();
-  if(r.ok){$("#ok").disabled=true;konfete(10);Zvuk.sfx("tacno");biljezi(pok===0&&!pomoc,n);await Zvuk.reci("b"+sl(6));if(ep===EP)gotovo(pok===0&&!pomoc)}
-  else{pok++;Zvuk.sfx("krivo");$(".table").animate([{transform:"translateX(-9px)"},{transform:"translateX(9px)"},{transform:"none"}],{duration:140,iterations:2});Zvuk.reci(r.obrnuto?"obrnuto":"p"+sl(2));if(pok===1)biljezi(false,n);await pauza(900);if(ep!==EP||!t)return;t.brisi();if(pok>=2){t.duh();pomoc=true}}}}
+ const t=Pisanje.tabla($("#tb"),n);let pok=0,pomoc=false;$("#br").onclick=()=>{if(radi)return;t.brisi();Zvuk.sfx("klik")};$("#du").onclick=()=>{t.duh();pomoc=true;Zvuk.sfx("klik")};
+ const c=t.cifre,gr=c.map(()=>0),rec=h=>{const o=$(".obl span");if(o)o.innerHTML=h};let radi=false,prijavio=false;
+ // svaka cifra se provjerava posebno: tačna ostaje, a ponavlja se samo ona koja nije dobra
+ $("#ok").onclick=async()=>{if(radi)return;const pr=t.prazne();if(pr.length===c.length){Zvuk.reci("g_pisi","n"+n);return}
+  if(pr.length){t.ponovi(pr);rec(`Nedostaje još cifra <b>${c[pr[0]]}</b>`);Zvuk.reci("cifra0","n"+c[pr[0]]);return}
+  const r=t.provjeri(),lose_=r.filter(x=>!x.ok),dobre=r.filter(x=>x.ok);
+  if(!lose_.length){radi=true;$("#ok").disabled=true;dobre.forEach(x=>t.gotova(x.i));konfete(10);Zvuk.sfx("tacno");const prva=pok===0&&!pomoc;biljezi(prva,n);await Zvuk.reci("b"+sl(6));if(ep===EP)gotovo(prva);return}
+  radi=true;pok++;if(!prijavio){prijavio=true;biljezi(false,n)}if(c.length>1)dobre.forEach(x=>t.gotova(x.i));t.ponovi(lose_.map(x=>x.i));Zvuk.sfx("krivo");
+  const l=lose_[0],ima=t.gotove.some(Boolean);
+  if(l.obrnuto){rec(`Cifra <b>${l.d}</b> gleda na drugu stranu. Probaj opet!`);Zvuk.reci("obrnuto")}
+  else if(ima){rec(`Ova je tačna! Ponovi samo cifru <b>${l.d}</b>`);Zvuk.reci("cifra1","n"+l.d)}
+  else if(l.lici!=null){rec(`Ovo liči na ${l.lici}. Napiši <b>${l.d}</b>`);Zvuk.reci("lici","n"+l.lici,"g_pisi","n"+(c.length>1?n:l.d))}
+  else{rec(`Napiši <b>${c.length>1?n:l.d}</b> malo ljepše`);Zvuk.reci("ljepse","n"+n)}
+  await pauza(1100);if(ep!==EP||!$("#tb"))return;lose_.forEach(x=>{gr[x.i]++;t.brisi(x.i)});const h=lose_.filter(x=>gr[x.i]>=2).map(x=>x.i);if(h.length){t.duh(h);pomoc=true}radi=false}}
 function krajLekcije(n){const prvi=!D["k"+n];D["k"+n]=1;const j=prvi?5:2;dajJabuka(j);konfete(34);Zvuk.sfx("kraj");
  const e=prozor(`${brojko({n,mood:"slavi",jabuke:j,kapa:prvi?"kruna":D.kapa})}<h2>${prvi?`Zlatna kruna za broj ${n}!`:`Bravo! Broj ${n} već odlično znaš!`}</h2><div class="dobio">${slika("jabuka").repeat(j)}</div><p>+${j} ${mnozina(j,NAZIVI.jabuka)}</p><div class="tipke"><button class="dug" data-a="map">${ik("mapa")}Mapa</button><button class="dug zel" data-a="da">Dalje</button></div>`);
  klik(e,"[data-a=map]",()=>vDom());klik(e,"[data-a=da]",()=>{const s=sljedeci();if(s===undefined&&D.nivo<3)return prijedlogNivoa();vDom()});Zvuk.reci("n"+n,prvi?"kruna":"kraj")}

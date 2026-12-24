@@ -34,6 +34,7 @@ Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), 
 | `js/crtezi.js` | Brojko, predmeti, ikone, namještaj (sve je SVG kod) |
 | `js/svijet.js` | mape četiri svijeta |
 | `js/pisanje.js` | pisanje prstom i prepoznavanje cifara |
+| `js/mreza.js` | mala neuronska mreža za prepoznavanje rukom pisanih cifara |
 | `js/igre.js` | sve igre i računanje |
 | `css/stil.css` | izgled; dio RASPORED određuje veličine za sve ekrane |
 | `js/app.js` | profili, lekcije, roditelji |

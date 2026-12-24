@@ -288,3 +288,5 @@ svg{display:block}.ik{width:1.3em;height:1.3em;flex:none}
 .odj>svg{width:calc(var(--v)*.62);height:calc(var(--v)*.42)}.odj b{font:700 max(11px,min(17px,calc(var(--v)*.115)))/1.05 Baloo;text-align:center;padding:0 3px}.odj span{display:flex;align-items:center;gap:3px;font:800 max(13px,min(20px,calc(var(--v)*.14)))/1 Baloo;color:#1a7a4d}.odj.skupo,.odj.cij2{background:#f3f6fb}.odj.skupo>svg{opacity:.5}.odj.skupo span,.odj.cij2 span{color:var(--ink)}.odj span .ob{width:1.2em;height:1.2em}
 @media(orientation:portrait){.izg{grid-template-columns:1fr;grid-template-rows:minmax(0,.62fr) minmax(0,1fr)}}
 @media(orientation:landscape) and (max-height:520px){.kupib{padding:0 12px}}
+/* pisanje: tačna cifra ostaje zelena, žuta se ponavlja */
+.tb{position:relative;border-radius:calc(16*var(--u));transition:background .25s}.tb.dobra{background:rgba(126,217,87,.3)}.tb.dobra svg{cursor:default}.tb.ponovi{background:rgba(255,201,60,.32);animation:tresi .45s}.tb>i{position:absolute;right:4px;top:4px;width:22%;aspect-ratio:1;background:#7ed957;border-radius:50%;display:grid;place-items:center;animation:pop .4s}.tb>i .ik{width:70%;height:70%}

@@ -11,6 +11,7 @@ const CIFRE={ // potezi u kutiji 200x300, redom kako se cifra piše
  8:["M140 86C132 26 58 30 60 86C62 146 150 140 150 202C150 276 50 276 50 202C50 146 138 140 140 86"],
  9:["M148 100C144 28 50 30 52 102C54 168 136 164 148 100C152 164 138 226 92 262"]
 };
+// drugi ispravni načini pisanja (koristi se za učenje mreže)
 const VARIJANTE={0:[],1:[["M100 42V260"],["M60 110L104 42V260","M60 260H148"]],2:[["M52 90C60 26 150 30 148 94C146 150 70 210 50 250C80 230 120 262 158 250"]],3:[["M50 46H146L92 130C160 130 160 262 48 246"]],4:[["M124 262V42L40 186H164"],["M60 42L52 160H150","M124 60V262"]],5:[["M146 44H72L64 138C98 112 156 126 153 190C150 268 68 276 46 226"]],6:[],7:[["M46 46H154L86 260","M66 150H134"],["M50 70V46H154L86 260","M66 150H134"]],8:[["M100 142C40 120 50 40 100 40C150 40 160 120 100 142C30 160 40 262 100 262C160 262 170 160 100 142"]],9:[["M148 100C144 28 50 30 52 102C54 168 136 164 148 100L146 262"]]};
 const Pisanje=(()=>{
  const NS="http://www.w3.org/2000/svg";
@@ -38,25 +39,32 @@ const Pisanje=(()=>{
   s.addEventListener("pointermove",e=>{if(!vuce||kraj)return;(e.getCoalescedEvents?e.getCoalescedEvents():[e]).concat(e).forEach(v=>{if(!vuce)return;const q=uSvg(s,v),kr=Math.max(1,Math.ceil(dist(zad,q)/12)),z=zad;for(let a=1;a<=kr&&vuce;a++)dalje([z[0]+(q[0]-z[0])*a/kr,z[1]+(q[1]-z[1])*a/kr]);zad=q})});
   const pusti=()=>{vuce=false};s.addEventListener("pointerup",pusti);s.addEventListener("pointercancel",pusti);
   stavi(0,0);setTimeout(()=>!vuce&&!kraj&&i===0&&k===0&&pokazi(),500);return{pokazi}}
- /* ---- prepoznavanje: oblak tačaka ---- */
- const norm=(pot)=>{ // pot: niz poteza -> 48 ravnomjernih tačaka, ista veličina
-  let L=0;pot.forEach(p=>{for(let i=1;i<p.length;i++)L+=dist(p[i-1],p[i])});if(L<1)return null;const st=L/47,o=[];
-  pot.forEach(p=>{let a=p[0],r=0;o.push(a);for(let i=1;i<p.length;i++){let d=dist(a,p[i]);while(r+d>=st&&d>0){const f=(st-r)/d;a=[a[0]+(p[i][0]-a[0])*f,a[1]+(p[i][1]-a[1])*f];o.push(a);d=dist(a,p[i]);r=0}r+=d;a=p[i]}});
-  const xs=o.map(q=>q[0]),ys=o.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),S=Math.max(x1-x0,y1-y0)||1,cx=(x0+x1)/2,cy=(y0+y1)/2;return o.map(([x,y])=>[(x-cx)/S,(y-cy)/S])};
- const raz=(A,B)=>{const j=(P,Q)=>P.reduce((s,a)=>{let m=9;for(const b of Q){const d=(a[0]-b[0])**2+(a[1]-b[1])**2;if(d<m)m=d}return s+Math.sqrt(m)},0)/P.length;return(j(A,B)+j(B,A))/2};
- let SAB=null;const sabloni=()=>SAB||(SAB=Object.keys(CIFRE).map(d=>[CIFRE[d],...VARIJANTE[d]].map(v=>norm(v.map(p=>uzorak(p,6))))));
- function procijeni(pot,cilj){const a=norm(pot);if(!a)return{ok:false};const r=sabloni().map(v=>Math.min(...v.map(t=>raz(a,t))));const naj=Math.min(...r),d=r.indexOf(naj);const og=a.map(([x,y])=>[-x,y]),ro=Math.min(...sabloni()[cilj].map(t=>raz(og,t)));
-  const ok=r[cilj]<.105&&r[cilj]<=naj*1.18+.004;const obr=[1,2,3,4,5,6,7,9].includes(cilj)&&ro<r[cilj]*.72&&ro<.085;return{ok:ok&&!obr,obrnuto:obr,naj:d,r}}
+ /* ---- prepoznavanje: crtež se umanji na 24x24 i pročita ga mala neuronska mreža (mreza.js) ---- */
+ let W=null;const tezine=()=>{if(W)return W;const b=atob(MREZA.w),v=[108,12,2592,24,6912,32,13824,48,528,11];let o=0;return W=v.map((n,i)=>{const a=new Float32Array(n);for(let k=0;k<n;k++,o++){const c=b.charCodeAt(o);a[k]=(c>127?c-256:c)*MREZA.m[i]}return a})};
+ function mreza(x){const w=tezine();let S=24,C=1;[12,24,32].forEach((D,l)=>{const K=w[2*l],B=w[2*l+1],y=new Float32Array(S*S*D);
+   for(let r=0;r<S;r++)for(let c=0;c<S;c++){const q=(r*S+c)*D;for(let a=0;a<3;a++){const R=r+a-1;if(R<0||R>=S)continue;for(let b=0;b<3;b++){const E=c+b-1;if(E<0||E>=S)continue;for(let u=0;u<C;u++){const v=x[(R*S+E)*C+u];if(!v)continue;const k=((a*3+b)*C+u)*D;for(let d=0;d<D;d++)y[q+d]+=v*K[k+d]}}}for(let d=0;d<D;d++)y[q+d]=Math.max(0,y[q+d]+B[d])}
+   const T=S/2,z=new Float32Array(T*T*D);for(let r=0;r<T;r++)for(let c=0;c<T;c++)for(let d=0;d<D;d++){const g=(m,n)=>y[((2*r+m)*S+2*c+n)*D+d];z[(r*T+c)*D+d]=Math.max(g(0,0),g(0,1),g(1,0),g(1,1))}x=z;S=T;C=D});
+  const sloj=(x,K,B,n)=>Float32Array.from({length:n},(_,j)=>{let s=B[j];for(let i=0;i<x.length;i++)s+=x[i]*K[i*n+j];return s});
+  const o=sloj(sloj(x,w[6],w[7],48).map(v=>Math.max(0,v)),w[8],w[9],11),m=Math.max(...o),e=[...o].map(v=>Math.exp(v-m)),z=e.reduce((a,b)=>a+b,0);return e.map(v=>v/z)}
+ function sitno(pot,ogl){const T=[];pot.forEach(p=>{for(let i=0;i<p.length;i++){if(i){const d=dist(p[i-1],p[i]),n=Math.ceil(d/2);for(let k=1;k<n;k++)T.push([p[i-1][0]+(p[i][0]-p[i-1][0])*k/n,p[i-1][1]+(p[i][1]-p[i-1][1])*k/n])}T.push(p[i])}});
+  const X=T.map(q=>ogl?-q[0]:q[0]),Y=T.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y),S=Math.max(x1-x0,y1-y0)||1,g=new Float32Array(576),bilo=new Set();
+  X.forEach((x,i)=>{const a=Math.round(((x-(x0+x1)/2)/S*20+12)*2)/2,b=Math.round(((Y[i]-(y0+y1)/2)/S*20+12)*2)/2,k=a*100+b;if(bilo.has(k))return;bilo.add(k);for(let r=Math.max(0,Math.floor(b-2));r<Math.min(24,b+2);r++)for(let c=Math.max(0,Math.floor(a-2));c<Math.min(24,a+2);c++){const v=Math.min(1,1.5-Math.hypot(c+.5-a,r+.5-b));if(v>g[r*24+c])g[r*24+c]=v}});return{g,vel:S}}
+ // ok = napisana je baš tražena cifra; lici = na šta liči (0-9 ili null ako nije cifra)
+ function procijeni(pot,cilj){if(!pot.length||!pot.some(p=>p.length>1))return{ok:false,lici:null};const{g,vel}=sitno(pot),p=mreza(g),naj=p.indexOf(Math.max(...p));
+  const ok=naj===cilj&&p[cilj]>=.62&&vel>=70;let obrnuto=false;if(!ok&&[1,2,3,4,5,6,7,9].includes(cilj)){const o=mreza(sitno(pot,true).g);obrnuto=o[cilj]>.8&&p[cilj]<.3}
+  return{ok,obrnuto,lici:naj<10&&naj!==cilj&&p[naj]>.7?naj:null,malo:vel<70,p}}
  /* ---- tabla za slobodno pisanje ---- */
  function tabla(el,n,{boja="#fff"}={}){
   const c=String(n).split("").map(Number);let pot=c.map(()=>[]);
   el.innerHTML=`<div class="table">${c.map((_,i)=>`<div class="tb">${svg("0 0 200 300",`<path d="M14 40H186M14 262H186" stroke="#fff" stroke-opacity=".35" stroke-width="2.500" stroke-dasharray="8 9"/><g class="pt" fill="none" stroke="${boja}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></g>`,"",`data-i="${i}"`)}</div>`).join("")}</div>`;
-  el.querySelectorAll("svg").forEach(s=>{const i=+s.dataset.i,g=s.querySelector(".pt");let t=null,p=null;
-   s.addEventListener("pointerdown",e=>{e.preventDefault();try{s.setPointerCapture(e.pointerId)}catch(x){}t=[uSvg(s,e)];pot[i].push(t);p=document.createElementNS(NS,"path");g.append(p);p.setAttribute("d",`M${t[0]}l.1 0`)});
+  el.querySelectorAll(".tb>svg").forEach(s=>{const i=+s.dataset.i,g=s.querySelector(".pt");let t=null,p=null;
+   s.addEventListener("pointerdown",e=>{e.preventDefault();if(gotove[i])return;K[i].classList.remove("ponovi");try{s.setPointerCapture(e.pointerId)}catch(x){}t=[uSvg(s,e)];pot[i].push(t);p=document.createElementNS(NS,"path");g.append(p);p.setAttribute("d",`M${t[0]}l.1 0`)});
    s.addEventListener("pointermove",e=>{if(!t)return;(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]).forEach(v=>t.push(uSvg(s,v)));p.setAttribute("d","M"+t.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join("L"))});
    const x=()=>{t=null};s.addEventListener("pointerup",x);s.addEventListener("pointercancel",x)});
-  return{brisi(){pot=c.map(()=>[]);el.querySelectorAll(".pt").forEach(g=>g.innerHTML="")},prazno:()=>pot.some(p=>!p.length),
-   provjeri(){const r=pot.map((p,i)=>procijeni(p.filter(q=>q.length>1),c[i]));return{ok:r.every(x=>x.ok),obrnuto:r.some(x=>x.obrnuto),r}},
-   duh(){el.querySelectorAll("svg").forEach((s,i)=>{if(s.querySelector(".duh"))return;const g=document.createElementNS(NS,"g");g.setAttribute("class","duh");g.innerHTML=CIFRE[c[i]].map(p=>`<path d="${p}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`).join("");s.insertBefore(g,s.firstChild)})}}}
+  const K=[...el.querySelectorAll(".tb")],gotove=c.map(()=>false);
+  return{cifre:c,brisi(i){pot.forEach((_,q)=>{if(gotove[q]||(i!=null&&q!==i))return;pot[q]=[];K[q].querySelector(".pt").innerHTML=""})},prazne:()=>c.map((_,i)=>i).filter(i=>!gotove[i]&&!pot[i].length),
+   gotova(i){gotove[i]=true;K[i].classList.remove("ponovi");K[i].classList.add("dobra");K[i].insertAdjacentHTML("beforeend",`<i>${ik("kvacica")}</i>`)},ponovi(l){K.forEach((k,i)=>k.classList.toggle("ponovi",l.includes(i)))},gotove,
+   provjeri:()=>c.map((d,i)=>gotove[i]?null:{i,d,...procijeni(pot[i].filter(q=>q.length>1),d)}).filter(Boolean),
+   duh(l){el.querySelectorAll(".tb>svg").forEach((s,i)=>{if(gotove[i]||(l&&!l.includes(i))||s.querySelector(".duh"))return;const g=document.createElementNS(NS,"g");g.setAttribute("class","duh");g.innerHTML=CIFRE[c[i]].map(p=>`<path d="${p}" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>`).join("");s.insertBefore(g,s.firstChild)})}}}
  return{trag,tabla,procijeni,uzorak};
 })();
