@@ -17,7 +17,7 @@ Aplikacija za učenje brojeva i računanja za djecu, na bosanskom jeziku. Prilag
 - **16 igara:** Poredaj brojeve, Put kroz polja, Skrivena slika, Garaža, Nahrani Brojka, Koliko ih ima?, Krijesnice, Vozić, Žabac skače, Gladni krokodil, Raketa, Spoji tačke, Prodavnica, Ljestve i tobogani (jedan ili dva igrača), Parovi, Piši na tabli.
 - **Računanje na svakom nivou:** sabiranje, oduzimanje, množenje, dijeljenje i Velika trka.
 - **Oko nas:** oblici, sat, novac (KM) i 46 priča sa brojevima koje glas čita.
-- **Kućica za slobodnu igru:** dnevna soba, kuhinja, spavaća soba i dvorište. Brojko i drugar hodaju, sve se može dodirnuti, pomjeriti i koristiti. Stvari se kupuju osvojenim jabukama.
+- **Kućica za slobodnu igru:** dnevna soba, kuhinja, spavaća soba, dvorište i kupatilo. Brojko i drugar hodaju, sve se može dodirnuti, pomjeriti i koristiti. Stvari se kupuju osvojenim jabukama. Dugme **Zajedno** nudi 16 aktivnosti za oboje. U prostoriji na podu stoji najviše šest stvari, ostalo čeka u ostavi.
 - **Moj izgled** (dugme pored postavki, bez brave): dijete samo bira drugara i boje, te oblači i Brojka i drugara. 18 cijelih kostima i 73 komada odjeće.
 - **Za roditelje** (zaštićeno računom): napredak po brojevima i operacijama, sedmični izvještaj sa savjetom, dnevno vrijeme, zvuk, sigurnosna kopija.
 
@@ -47,6 +47,7 @@ Tekst svih glasova je u `glasovi.json` (isti popis za čitanje: `glasovi.csv`), 
 | `css/stil.css` | izgled; dio RASPORED određuje veličine za sve ekrane |
 | `js/app.js` | profili, lekcije, roditelji |
 | `js/kuca.js` | kućica, stvari i njihove radnje, Moj izgled |
+| `js/namjestaj.js` | novije stvari za kućicu, kupatilo, spisak zajedničkih aktivnosti |
 | `js/zvuk.js` | glasovi, zvučni efekti, muzika |
 
 **Besplatna verzija:** `PRETPLATA` u `js/vjezbe.js`. Dok je `ukljucena:false`, sve je otvoreno. Pregled: dodaj `?besplatno=1` na adresu igre.
