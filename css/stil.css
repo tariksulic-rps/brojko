@@ -370,3 +370,9 @@ svg{display:block}.ik{width:1.3em;height:1.3em;flex:none}
 @media(orientation:landscape) and (max-height:520px){.dipl{flex-flow:row wrap;align-content:center;gap:10px 16px}.papir{padding:4px 14px;max-width:94vw}.pcr svg{height:min(48vh,calc(250*var(--u)))}.papir h1{font-size:30px}.pim{font-size:26px!important}.papir p{margin:0}.pzv .ob{width:22px;height:22px}}
 .lekc .ops.cet{align-items:stretch;justify-items:stretch}.lekc .ops.cet .op{height:100%;width:100%}
 @media(max-width:480px),(orientation:landscape) and (max-height:520px){.odj b{display:none}.odj>svg{height:calc(var(--v)*.56)}}
+/* kućica: zajedno, ostava, nove stvari */
+.kdug{position:absolute;left:calc(12*var(--u));top:calc(12*var(--u));z-index:4;display:flex;gap:calc(10*var(--u))}.kdug .dug{min-height:max(44px,calc(56*var(--u)));font-size:max(15px,calc(22*var(--u)))}.kdug .ik{width:max(28px,calc(38*var(--u)));height:max(28px,calc(38*var(--u)))}.zajb.on{outline:4px solid #ffc93c}
+.roba.moja{background:#e2f6ea}.roba.moja span{font-size:max(12px,calc(16*var(--u)));color:#1a7a4d}.roba.moja .ik{width:18px;height:18px;background:var(--ok);border-radius:50%;padding:2px}.roba.moja.ost{background:#eef1f6}.roba.moja.ost>svg{opacity:.55}.roba.moja.ost span{color:#4c6078}
+.zajr>svg{height:calc(70*var(--u));width:88%}.zajr span{font-size:max(12px,calc(15*var(--u)))!important;text-align:center;justify-content:center;color:#1a7a4d}.zajr.ost{background:#eef1f6}.zajr.ost>svg{opacity:.6}.zajr.ost span{color:#4c6078}.roba.trazi{border-color:#ffc93c;animation:zovi 1.2s ease-in-out 4}
+.radi .bub_{transform-origin:70px 92px;animation:okreci .8s linear infinite}.vrl,.vrd{transition:transform .4s}.vrl{transform-origin:8px 0}.vrd{transform-origin:142px 0}.otvo .vrl,.otvo .vrd{transform:scaleX(.2)}
+@media(max-width:480px){.kdug .dug{padding:0 10px}}
