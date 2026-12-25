@@ -16,10 +16,10 @@ function noviK(id,g,max,R,op){const ep=EP;
   znak(c){const s=$$(".nap svg")[K.r];if(s)s.classList.add(c)},
   async dobro(n,oper,{tiho,ids,cekaj=250}={}){const ja=K;if(ja.got)return;ja.got=true;ja.nn=n;biljezi(ja.prvi,n,oper);const j=ja.prvi;if(j){ja.zar++;ja.brz=0}ja.znak(j?"ima":"pola");Zvuk.sfx("tacno");ja.lice("slavi",izb(POHV));konfete(j?9:4);if(!tiho)await Zvuk.reci(...(ids||[]),"b"+sl(6));await pauza(cekaj);if(ja!==K||!ja.ziv())return;ja.dalje()},
   // pogrešan odgovor: kratka stanka, pa isto pitanje; na ispitu se ide dalje bez popravke
-  async lose(n,oper,rec){const ja=K,rb=ja.rb,t=Date.now(),tol=ja.g.tol||0;if(ja.got)return;const brzo=t-ja.tl<STRAZA.min+STRAZA.kazna+900;ja.tl=t;ja.gr++;ja.nn=n;ja.brz=brzo?ja.brz+1:1;const pl=ja.pl,kr=ja.gr>tol;if(ja.prvi&&kr){biljezi(false,n,oper);ja.prvi=false}Zvuk.sfx("krivo");
+  async lose(n,oper,rec){const ja=K,rb=ja.rb,t=Date.now(),tol=ja.g.tol||0;if(ja.got)return;const brzo=t-ja.tl<1000;ja.gr++;ja.nn=n;ja.brz=brzo?ja.brz+1:1;const pl=ja.pl,kr=ja.gr>tol;if(ja.prvi&&kr){biljezi(false,n,oper);ja.prvi=false}Zvuk.sfx("krivo");
    if(ja.ispit&&kr){ja.got=true;ja.znak("krivo");pl.classList.add("ceka");ja.lice("misli","Idemo na sljedeći zadatak!");Zvuk.reci("isp_dalje");await pauza(Math.max(STRAZA.kazna,200));if(ja===K&&ja.ziv())ja.dalje();return}
    ja.lice("misli",ja.t);if(ja.brz>=3&&!ja.ispit){ja.brz=0;await predah();if(ja!==K||!ja.ziv()||rb!==ja.rb)return;Zvuk.reci(...ja.ids);return}
-   Zvuk.reci(rec||(brzo?"polako":"p"+sl(3)));pl.classList.add("ceka");await pauza(brzo?STRAZA.brza:STRAZA.kazna);if(rb===ja.rb)pl.classList.remove("ceka")},
+   Zvuk.reci(rec||(brzo?"polako":"p"+sl(3)));pl.classList.add("ceka");const st=brzo?STRAZA.brza:STRAZA.kazna;ja.tl=t+st;await pauza(st);if(rb===ja.rb)pl.classList.remove("ceka")},
   dalje(){if(!K.prvi&&K.extra<3&&PONAVLJA.includes(K.id)){K.extra++;K.R++;K.vrati.push(K.nn);const n=$(".nap");n&&n.insertAdjacentHTML("beforeend",svg("0 0 64 64",sg(OBJ.jabuka,4)))}K.r++;if(K.r>=K.R)return krajIgre();if(K.r>=K.R0)K.fors=K.vrati.shift()??null;K.runda()},
   runda(){K.rb++;K.prvi=true;K.gr=0;K.got=false;K.tr="";K.pl.innerHTML="";K.pl.className="";K.pl.removeAttribute("style");if(K.priprema)K.priprema();K.g.runda(K);uk(K.pl)}}}
 // dijete žuri i pogađa: kratak predah
