@@ -1,1 +1,1 @@
-const VERZIJA="24.12.2026. 19:12"; // 07e35a9e50
+const VERZIJA="25.12.2026. 13:49"; // d3cb0d40aa

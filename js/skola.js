@@ -1,7 +1,6 @@
 // Oko nas: oblici, sat, novac i priče sa brojevima. Sve radi na sva četiri nivoa.
 // ponuđene slike ili tekst; niz: {h:sadržaj, ok, c:klasa, a:opis, g:glas kad je pogrešno}
-function biraj(k,el,niz,{n=null,oper,ids,poslije}={}){el.innerHTML=niz.map((x,i)=>`<button class="op sl ${x.c||""}" style="--b:${BOJE[(i*2+k.r)%7]}" aria-label="${x.a||""}">${x.h}</button>`).join("");const B=$$(".op",el);
- B.forEach((b,i)=>b.onclick=async()=>{const x=niz[i];if(x.ok){B.forEach(y=>y.onclick=null);b.classList.add("da");if(poslije){Zvuk.sfx("tacno");await poslije();if(!k.ziv())return}k.dobro(n,oper,{ids})}else{b.classList.add("ne");b.onclick=null;k.lose(n,oper,x.g)}})}
+function biraj(k,el,niz,{n=null,oper,ids,poslije}={}){el.innerHTML=niz.map((x,i)=>`<button class="op sl ${x.c||""}" style="--b:${BOJE[(i*2+k.r)%7]}" aria-label="${x.a||""}">${x.h}</button>`).join("");return pitaj(k,el,niz.findIndex(x=>x.ok),{n,oper,ids,poslije,glas:i=>niz[i].g})}
 const kut_=(cls,h="")=>{const e=document.createElement("div");e.className=cls;e.innerHTML=h;return e};
 
 /* ================= OBLICI ================= */

@@ -1,8 +1,8 @@
 // Četiri svijeta: Šuma (1–5), Livada (do 10), Planina (do 20), Svemir (do 100). Scena je 1400x800.
 const SVJ=[
- {max:5,ime:"Šuma",ozn:"do 5",br:[1,2,3,4,5],p:[[230,560],[450,450],[690,560],[930,450],[1160,540]]},
- {max:10,ime:"Livada",ozn:"do 10",br:[6,7,8,9,0,10],p:[[190,540],[400,450],[600,570],[810,460],[1020,570],[1220,460]]},
- {max:20,ime:"Planina",ozn:"do 20",br:[11,12,13,14,15,16,17,18,19,20],p:[[170,590],[350,590],[530,590],[710,590],[890,590],[1060,570],[1190,440],[1000,410],[800,400],[600,390]]},
+ {max:5,ime:"Šuma",ozn:"do 5",br:[1,2,3,4,5],p:[[210,560],[410,450],[620,560],[830,450],[1030,555],[1240,470]]},
+ {max:10,ime:"Livada",ozn:"do 10",br:[6,7,8,9,0,10],p:[[170,540],[350,450],[530,570],[710,460],[890,570],[1070,460],[1260,560]]},
+ {max:20,ime:"Planina",ozn:"do 20",br:[11,12,13,14,15,16,17,18,19,20],p:[[170,590],[350,590],[530,590],[710,590],[890,590],[1060,570],[1190,440],[1000,410],[800,400],[600,390],[400,390]]},
  {max:100,ime:"Svemir",ozn:"do 100",br:[30,40,50,60,70,80,90,100],p:[[180,560],[350,400],[530,560],[700,400],[870,560],[1010,390],[1170,560],[1260,360]]}
 ];
 // Svemir: prvo desetice, pa svi brojevi između. Planeta 30 vodi na brojeve 21 do 30.
@@ -53,7 +53,7 @@ const Svijet=(()=>{
  const PUT=[["#c99a62","#efd3a0"],["#cda04f","#ffe6a3"],["#9cc3e8","#d3e8fb"],["#8f7be0","#b7a6f5"]];
  const NEBO=["#cdeffd","#bfe8ff","#d7ecff","#1b1f4f"],TLO=["#6bbd55","#8cc647","#eaf4ff","#8f7be0"];
  // uspravan ekran: scena 800x1400, staza vijuga prema dolje
- const UP=[[[250,590],[560,700],[240,850],[550,985],[270,1130]],[[230,585],[560,665],[240,800],[565,905],[235,1035],[560,1150]],[[190,570],[410,570],[630,600],[630,765],[410,765],[190,790],[190,955],[410,965],[630,990],[560,1150]],[[220,500],[560,585],[250,700],[580,800],[240,910],[575,1015],[240,1115],[560,1210]]];
+ const UP=[[[250,590],[560,690],[240,815],[550,925],[250,1045],[555,1150]],[[230,585],[560,665],[240,780],[565,880],[235,990],[560,1090],[240,1195]],[[190,570],[410,570],[630,600],[630,765],[410,765],[190,790],[190,955],[410,965],[630,990],[560,1150],[270,1150]],[[220,500],[560,585],[250,700],[580,800],[240,910],[575,1015],[240,1115],[560,1210]]];
  const UK=[["cvijet","gljiva","zir","jagoda"],["cvijet","patka","pile","mrkva"],[],["zvijezda"]];
  const T=(n,y,v,c)=>`<text y="${y}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${v}" fill="${c}" stroke="none">${n}</text>`;
  const stan=[
@@ -65,15 +65,17 @@ const Svijet=(()=>{
  const S=SVJ[w],r=sluc(77+w*13),om=W/H,up=om<.86,P=up?UP[w]:S.p,k0=up?1:w===2?.82:1;
   const st=S.br.map((n,i)=>{const [x,y]=P[i],z=d.zv[n]||[0,0,0,0],kr=z.every(Boolean),v=up&&w===2?.95:k0;
    return `<g class="st${n===sada?" sada":""}" data-n="${n}" tabindex="0" role="button" aria-label="Broj ${n}" transform="translate(${x} ${y}) scale(${v})"><ellipse cy="64" rx="70" ry="13" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(stan[w](n,kr?"#e0a100":bojaBroja(w===3?n/10:n)),4.500)}</g>${kr?`<g transform="translate(-32 ${w===1?-140:w===0?-128:-104})">${sg(`<path d="M8 42L4 10L20 24L32 4L44 24L60 10L56 42Z" fill="#ffc93c"/><circle cx="32" cy="28" r="4" fill="#f2564d"/>`,4)}</g>`:""}<g transform="translate(0 88)">${w===3?`<rect x="-30" y="-13" width="60" height="26" rx="13" fill="#fff" stroke="${INK}" stroke-width="2.500"/>`+T(Array.from({length:10},(_,i)=>n-i).filter(q=>d.zv[q]&&d.zv[q].every(Boolean)).length+"/10",7,20,INK):z.map((q,k)=>`<circle cx="${-27+k*18}" r="6.500" fill="${q?"#ffc93c":"#fff"}" stroke="${INK}" stroke-width="2.500"/>`).join("")}</g></g>`}).join("");
-  const si=S.br.indexOf(sada),[bx,by]=P[Math.max(0,si)],mali=w===2;
+  // ispit na kraju puta
+  const I=w<3&&ISPITI[w],sp=I&&ispSpreman(I,d),po=I&&ispPolozen(I,d),ip=I&&P[S.br.length],isp=I?`<g class="st isps${sada==="i"?" sada":""}" data-i="${I.id}" tabindex="0" role="button" aria-label="Ispit" transform="translate(${ip[0]} ${ip[1]}) scale(${k0})"><ellipse cy="64" rx="64" ry="12" fill="${INK}" fill-opacity=".16" stroke="none"/><g class="poskok">${sg(`<path d="M-46 62V-18L0 -52L46 -18V62Z" fill="${po?"#ffc93c":sp?"#7a4fd0":"#b9c4d3"}"/><path d="M-60 -10L0 -58L60 -10" stroke-width="15"/><path d="M-60 -10L0 -58L60 -10" stroke="${po?"#e0a100":sp?"#5b35ad":"#8494a8"}" stroke-width="7"/><path d="M-15 62V32C-15 14 15 14 15 32V62Z" fill="#fff"/><g transform="translate(-30 -34) scale(.94)" >${IK.diploma}</g><path d="M0 -58V-92"/><path d="M0 -92L34 -82L0 -70Z" fill="#f2564d"/>`,4.500)}</g><g transform="translate(0 88)"><rect x="-44" y="-15" width="88" height="30" rx="15" fill="#fff" stroke="${INK}" stroke-width="2.500"/>${T(po?"Položen":"Ispit",7,21,INK)}</g></g>`:"";
+  const si=sada==="i"&&I?S.br.length:S.br.indexOf(sada),[bx,by]=P[Math.max(0,si)],mali=w===2;
   const desno=up&&!mali&&bx<400,bw=mali?(up?104:112):138,X=desno?bx+74:bx-(mali?(up?138:150):178);
-  const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada})}</svg>`:"";
+  const jez=si>=0?`<svg x="${X}" y="${by-62}" width="${bw}" height="${bw*1.17}" overflow="visible" style="pointer-events:none">${brojko({n:sada==="i"?"":sada})}</svg>`:"";
   // vidni okvir se prilagodi ekranu: ništa se ne siječe, nebo i trava se produže
-  const gy=Math.min(...P.map(p=>p[1]))-(w===2?74:w===1?130:104)*k0,dy=Math.max(...P.map(p=>p[1]))+(w===3?116:100)*k0;let vb,sc;
+  const gy=Math.min(...P.map(p=>p[1]))-(w===2?up?112:90:w===1?146:w===0?132:104)*k0,dy=Math.max(...P.map(p=>p[1]))+(w===3?116:112)*k0;let vb,sc;
   if(up){const s0=Math.min(W/800,(DN-VR)/(dy-gy)),vw=W/s0,vh=H/s0;vb=[400-vw/2,(gy+dy)/2-(VR+DN)/2/s0,vw,vh];
    const uk=UK[w];sc=`<rect x="-900" y="-1600" width="2600" height="1900" fill="${NEBO[w]}" stroke="none"/><g transform="translate(-300 ${[-70,-60,-50,40][w]})">${poz[w](r,"")}</g><rect x="-900" y="${w===3?742:700}" width="2600" height="2400" fill="${w===3?"#5a3f9e":TLO[w]}" stroke="none"/>${w===3?Array.from({length:70},()=>`<circle cx="${r()*1300-250}" cy="${780+r()*900}" r="${1.5+r()*3}" fill="#fff" stroke="none"/>`).join("")+`<path d="M-600 1330C0 1270 700 1330 1500 1270V2600H-600Z" fill="#8f7be0"/>`:""}${staza(P,...PUT[w])}${uk.length?Array.from({length:9},(_,i)=>{const L=i%2,x=L?690+r()*50:20+r()*60,y=700+i*70;return P.some(([a,b])=>Math.hypot(a-x,b-y)<120)?"":`<g transform="translate(${x} ${y}) scale(.8)">${OBJ[uk[i%uk.length]]}</g>`}).join(""):""}`}
   else{const s0=W/1400,vh=H/s0;vb=[0,(gy+dy)/2-(VR+DN)/2/s0,1400,vh];
    sc=`<rect x="-900" y="-900" width="3200" height="1300" fill="${NEBO[w]}" stroke="none"/><rect x="-900" y="700" width="3200" height="1400" fill="${TLO[w]}" stroke="none"/>${poz[w](r,staza(P,...PUT[w]))}<rect x="-900" y="790" width="3200" height="1200" fill="${TLO[w]}" stroke="none"/>`}
-  return svg(vb.map(v=>v.toFixed(1)).join(" "),sg(sc,4)+st+jez,"sc",'preserveAspectRatio="xMidYMid slice"')}
+  return svg(vb.map(v=>v.toFixed(1)).join(" "),sg(sc,4)+st+isp+jez,"sc",'preserveAspectRatio="xMidYMid slice"')}
  const pozadina=(w,cls)=>svg("0 60 1400 740",sg(poz[w](sluc(77+w*13),""),4),cls,'preserveAspectRatio="xMidYMax slice"');
  return{mapa,pozadina}})();

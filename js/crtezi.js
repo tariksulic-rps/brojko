@@ -31,7 +31,7 @@ const JAB_POZ=[[100,20],[70,27],[130,27],[45,46],[155,46],[29,72],[171,72],[22,1
 
 function brojko(o={}){
  const {n="",mood="sretan",kapa,jabuke=0,cls="",boja}=o;const dj=typeof D!=="undefined"&&D||{},B=BOD[dj.bod]||BOD.smedja; // odjeća i boja djeteta koje se igra
- const od=kapa===""?[]:[kapa||(dj.od||{}).g,(dj.od||{}).o,(dj.od||{}).v].map(x=>KAPE[x]).filter(Boolean);const col=boja||(n===""?"#25a368":bojaBroja(+n));
+ const O=obuci(o.od||(kapa===""?{...dj.od,g:"",r:""}:{...dj.od,...(kapa?{g:kapa}:{})})),T=O.t,rk=T&&T.ruk||"#f3c79b",cp=T&&T.cip||"#f3c79b",pred=O.r?`<g transform="translate(172 ${mood==="slavi"?106:114})">${O.r.s}</g>`:"",sak=(x,y)=>T&&T.ruk?`<circle cx="${x}" cy="${y}" r="7.500" fill="#f3c79b"/>`:"";const col=boja||(n===""?"#25a368":bojaBroja(+n));
  const oci={
   sretan:`<g class="oci"><ellipse cx="77" cy="94" rx="9" ry="11" fill="${INK}"/><ellipse cx="123" cy="94" rx="9" ry="11" fill="${INK}"/><circle cx="80" cy="89.500" r="3.600" fill="#fff" stroke="none"/><circle cx="126" cy="89.500" r="3.600" fill="#fff" stroke="none"/><circle cx="74.500" cy="98" r="1.800" fill="#fff" stroke="none"/><circle cx="120.500" cy="98" r="1.800" fill="#fff" stroke="none"/></g>`,
   slavi:`<path d="M66 97Q77 81 88 97M112 97Q123 81 134 97" stroke-width="5"/>`,
@@ -40,25 +40,25 @@ function brojko(o={}){
  }[mood];
  const usta={sretan:`<path d="M86 119Q100 132 114 119"/>`,slavi:`<path d="M84 118H116Q114 137 100 137Q86 137 84 118Z" fill="#c93a32"/><path d="M91 131Q100 124 109 131Q105 137 100 137Q95 137 91 131Z" fill="#ff9aa8" stroke="none"/>`,misli:`<path d="M92 123Q100 119 108 124"/>`,spava:`<circle cx="100" cy="123" r="4" fill="#c93a32"/>`}[mood];
  let jab="";for(let i=0;i<Math.min(jabuke,10);i++){const [x,y]=JAB_POZ[i];jab+=`<g transform="translate(${x-14} ${y-15}) scale(.44)">${OBJ.jabuka}</g>`}
- const ruka=mood==="slavi"?[`<path class="rukaL" d="M50 146C34 138 26 122 28 110" stroke-width="18"/><path class="rukaL" d="M50 146C34 138 26 122 28 110" stroke="#f3c79b" stroke-width="12"/>`,`<path class="rukaD" d="M150 146C166 138 174 122 172 110" stroke-width="18"/><path class="rukaD" d="M150 146C166 138 174 122 172 110" stroke="#f3c79b" stroke-width="12"/>`]
-  :[`<path d="M52 144C40 152 38 164 44 174" stroke-width="18"/><path d="M52 144C40 152 38 164 44 174" stroke="#f3c79b" stroke-width="12"/>`,`<g class="mase"><path d="M148 144C162 144 172 132 172 118" stroke-width="18"/><path d="M148 144C162 144 172 132 172 118" stroke="#f3c79b" stroke-width="12"/></g>`];
+ const rka=(d,x,y,c="")=>`<path class="${c}" d="${d}" stroke-width="18"/><path class="${c}" d="${d}" stroke="${rk}" stroke-width="12"/>${sak(x,y)}`;
+ const ruka=mood==="slavi"?[rka("M50 146C34 138 26 122 28 110",28,109,"rukaL"),rka("M150 146C166 138 174 122 172 110",172,109,"rukaD")+pred]:[rka("M52 144C40 152 38 164 44 174",44,174),`<g class="mase">${rka("M148 144C162 144 172 132 172 118",172,117)}${pred}</g>`];
  const ns=String(n);
  return svg("0 -14 200 234",sg(`
  <ellipse cx="100" cy="212" rx="58" ry="7" fill="#1d3557" fill-opacity=".14" stroke="none"/>
  <polygon points="${zvijezdaPts(100,108,92,72,17)}" fill="${B[0]}"/>
  <polygon points="${zvijezdaPts(100,108,79,61,17,-80)}" fill="${B[1]}" stroke="none"/>
  <polygon points="${zvijezdaPts(100,108,67,52,15,-90)}" fill="${B[2]}" stroke="none"/>
- ${od.map(x=>x.z||"").join("")}${jab}
- <path d="M74 196C62 198 58 210 70 211H90C94 205 90 196 84 194Z" fill="#f3c79b"/><path d="M126 196C138 198 142 210 130 211H110C106 205 110 196 116 194Z" fill="#f3c79b"/>
+ ${O.iza}${jab}
+ <path d="M74 196C62 198 58 210 70 211H90C94 205 90 196 84 194Z" fill="${cp}"/><path d="M126 196C138 198 142 210 130 211H110C106 205 110 196 116 194Z" fill="${cp}"/>
  ${ruka.join("")}
- <path d="M100 118C140 118 152 146 150 168C148 194 126 204 100 204C74 204 52 194 50 168C48 146 60 118 100 118Z" fill="#ffe3c2"/>
+ <path d="M100 118C140 118 152 146 150 168C148 194 126 204 100 204C74 204 52 194 50 168C48 146 60 118 100 118Z" fill="#ffe3c2"/>${T?T.s:""}
  <circle cx="51" cy="68" r="14" fill="#f3c79b"/><circle cx="51" cy="68" r="6" fill="#ffb3c6" stroke="none"/><circle cx="149" cy="68" r="14" fill="#f3c79b"/><circle cx="149" cy="68" r="6" fill="#ffb3c6" stroke="none"/>
  <path d="M100 66C112 46 146 58 153 88C158 116 134 140 100 140C66 140 42 116 47 88C54 58 88 46 100 66Z" fill="#ffe9d0"/>
  <circle cx="60" cy="112" r="9" fill="#ffb3c6" stroke="none"/><circle cx="140" cy="112" r="9" fill="#ffb3c6" stroke="none"/>
  ${oci}<path d="M100 104C109 104 112 108 109 112C106 117 103 118 100 118C97 118 94 117 91 112C88 108 91 104 100 104Z" fill="${INK}" stroke-width="1"/><ellipse cx="97" cy="107.500" rx="3" ry="1.600" fill="#fff" stroke="none"/>${usta}
- <circle cx="100" cy="172" r="26" fill="#fff"/>
- ${ns!==""?`<text x="100" y="${ns.length>2?181:184}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${ns.length>2?26:ns.length>1?32:38}" fill="${col}" stroke="none">${ns}</text>`:`<path d="M100 186C86 176 84 164 92 161C97 159 100 164 100 166C100 164 103 159 108 161C116 164 114 176 100 186Z" fill="#f2564d" stroke-width="2"/>`}
- ${od.slice().reverse().map(x=>x.s).join("")}`,3.500),"brojko "+mood+" "+cls);
+ ${T&&ns===""?"":`<circle cx="100" cy="172" r="26" fill="#fff"/>`}
+ ${T&&ns===""?"":ns!==""?`<text x="100" y="${ns.length>2?181:184}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${ns.length>2?26:ns.length>1?32:38}" fill="${col}" stroke="none">${ns}</text>`:`<path d="M100 186C86 176 84 164 92 161C97 159 100 164 100 166C100 164 103 159 108 161C116 164 114 176 100 186Z" fill="#f2564d" stroke-width="2"/>`}
+ ${[O.v,O.o,O.g].map(x=>x?x.s:"").join("")}`,3.500),"brojko "+mood+" "+cls);
 }
 
 /* ---------- PREDMETI za brojanje (64x64) ---------- */
@@ -128,6 +128,13 @@ const KUCA_U={tepih:[170,770],slikaz:[236,118],lampa:[168,410],sat:[410,112],bil
 
 /* ---------- IKONE ---------- */
 const IK={
+ diploma:`<path d="M32 10L62 24L32 38L2 24Z" fill="#3b4a6b"/><path d="M14 30V44C24 52 40 52 50 44V30L32 38Z" fill="#2b3550"/><path d="M32 24L56 30V46" stroke="#ffc93c" stroke-width="3.500"/><circle cx="56" cy="49" r="4" fill="#ffc93c" stroke-width="2"/>`,
+ kostim:`<path d="M10 14C22 6 42 6 54 14C58 34 48 54 32 58C16 54 6 34 10 14Z" fill="#ffc93c"/><path d="M18 28Q23 22 28 28M36 28Q41 22 46 28"/><path d="M20 38H44C42 50 22 50 20 38Z" fill="#c93a32"/>`,
+ kutija:`<rect x="4" y="14" width="56" height="36" rx="6" fill="#fff"/><path d="M4 32H60M22 14V50M41 14V50" stroke-width="3"/><circle cx="13" cy="23" r="6" fill="#f2564d"/><circle cx="32" cy="23" r="6" fill="#f2564d"/>`,
+ saka:`<path d="M20 60C10 50 8 40 8 32C14 30 18 34 20 38V12C20 6 28 6 28 12V8C28 2 36 2 36 8V12C36 6 44 6 44 12V20C44 14 52 14 52 20V42C52 54 46 60 38 60Z" fill="#ffd9b0"/>`,
+ bubanj:`<path d="M6 24V46C6 60 58 60 58 46V24Z" fill="#f2564d"/><ellipse cx="32" cy="24" rx="26" ry="11" fill="#fff6dc"/><path d="M42 4L34 20M58 6L44 20" stroke-width="5"/>`,
+ auto:`<path d="M4 44V32C4 26 8 25 14 24L22 12H42L52 24C58 25 60 28 60 34V44Z" fill="#2f7de1"/><path d="M20 24L25 16H40L46 24Z" fill="#bde0fe"/><circle cx="18" cy="46" r="8" fill="#fff"/><circle cx="46" cy="46" r="8" fill="#fff"/>`,
+ katanac:`<path d="M18 30V20C18 4 46 4 46 20V30" stroke-width="7"/><rect x="10" y="28" width="44" height="32" rx="8" fill="#ffc93c"/><circle cx="32" cy="42" r="4" fill="${INK}"/><path d="M32 44V51"/>`,
  put:`<path d="M14 58C44 56 52 46 32 40C12 34 18 22 42 22" stroke-width="13"/><path d="M14 58C44 56 52 46 32 40C12 34 18 22 42 22" stroke="#ffe6a3" stroke-width="7"/><path d="M42 24V4" stroke-width="5"/><path d="M42 4L60 10L42 17Z" fill="#f2564d"/>`,
  poklon:`<rect x="10" y="28" width="44" height="30" rx="4" fill="#f15bb5"/><rect x="6" y="18" width="52" height="13" rx="4" fill="#ff9fd0"/><path d="M27 18H37V58H27Z" fill="#ffc93c"/><path d="M32 18C20 18 14 12 18 7C23 2 31 8 32 18C33 8 41 2 46 7C50 12 44 18 32 18Z" fill="#ffc93c"/>`,
  svijet:`<circle cx="32" cy="32" r="26" fill="#8ecbff"/><path d="M12 18C20 14 28 16 28 24C28 30 20 30 20 38C18 44 12 44 7 38C5 30 8 22 12 18ZM38 8C48 10 56 20 57 30C52 34 46 30 42 26C38 22 34 14 38 8ZM34 40C42 36 50 40 48 48C44 54 38 58 34 57C30 52 30 44 34 40Z" fill="#7ed957"/>`,
