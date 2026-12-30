@@ -394,3 +394,4 @@ svg{display:block}.ik{width:1.3em;height:1.3em;flex:none}
 @media(orientation:landscape) and (max-height:520px){.vstz .tipke{position:absolute;right:max(16px,env(safe-area-inset-right));top:auto;bottom:6px;flex-direction:column}.vstz .stc{margin-right:180px}.vstz .dug.vel{min-height:44px;font-size:18px}}
 .dnv+.uk{flex:1 1 0;height:auto;min-height:0}
 @container (orientation:portrait){.unov{flex-direction:column;gap:3cqh}.unov:has(.kov){flex-direction:row}.unov .kov{width:min(24cqw,20cqh)}.unov .kov.nota{width:min(44cqw,30cqh)}.ured .ob{width:min(26cqw,20cqh);height:min(26cqw,20cqh)}.okv_ .ob,.uzec .ob{width:min(22cqw,15cqh);height:min(22cqw,15cqh)}.uzec .lik{width:min(28cqw,17cqh)}}
+@media(orientation:landscape) and (max-height:520px){.unov .izlog{height:58cqh;min-height:0;padding-block:4px}.unov .izlog .ob{height:32cqh;width:auto}.unov .izlog .cij{font-size:20px}}

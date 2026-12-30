@@ -66,7 +66,7 @@ const UV={
 /* ================= STAZE ================= */
 const icTx=(t,b="#1d3557")=>svg("0 0 100 100",`<text x="50" y="${t.length>2?66:70}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="${t.length>2?44:60}" fill="${b}">${t}</text>`),icOb=o=>slika(o),icZn=(z,n)=>icTx(z+n,{"+":"#2f7de1","−":"#e2483f","×":"#7a4fd0","÷":"#1f8f59"}[z]);
 const provj=(...z)=>({ime:"Provjera",ic:()=>ik("diploma"),p:1,z}),O4=["krug","kvadrat","trougao","pravougaonik"],O3=["romb","petougao","sestougao"],T4=["kugla","kocka","valjak","kupa"];
-const racStaza=(id,z,v)=>{const N=v[0]===5?[5,10,20,100]:[10,20,100];return{igra:id,v:"racun",nivoi:N,koraci:N.flatMap((m,i)=>[...(i?[]:[{ime:"Upoznaj",ic:()=>icTx(z),uvod:UV[id],z:puta_(3,Z.rac(id,m))}]),{ime:"Do "+m,ic:()=>icZn(z,m),z:puta_(5,Z.rac(id,m))},provj(...puta_(5,Z.rac(id,m)))])}};
+const racStaza=(id,z,v)=>{const N=v[0]===5?[5,10,20,100]:[10,20,100];return{igra:id,v:"racun",nivoi:N,koraci:N.flatMap((m,i)=>[...(i?[]:[{ime:"Upoznaj",ic:()=>icTx(z),uvod:UV[id],z:puta_(4,Z.rac(id,m))}]),{ime:"Do "+m,ic:()=>icZn(z,m),z:puta_(5,Z.rac(id,m))},provj(...puta_(5,Z.rac(id,m)))])}};
 const STAZE={
  sat:{igra:"sat",v:"skola",ime:"Sat",nivoi:[10,20,100],koraci:[
   {ime:"Brojevi",ic:()=>satK(0,"bezk"),uvod:UV.sat,z:puta_(4,Z.fali)},
@@ -92,7 +92,7 @@ const STAZE={
   {ime:"Tijela",ic:()=>obl("kocka"),uvod:UV.tijela,z:puta_(4,Z.obl("nadji",T4,100))},
   provj(Z.obl("nadji",T4,100),Z.obl("niz",T4,100),Z.obl("nadji",T4,100),Z.obl("nadji",T4,100),Z.obl("niz",T4,100))]},
  novac:{igra:"novac",v:"skola",ime:"Novac",nivoi:[5,10,20,100],koraci:[
-  {ime:"Kovanice",ic:()=>KM(1),uvod:UV.novac,z:puta_(3,Z.nov("vise",5))},
+  {ime:"Kovanice",ic:()=>KM(1),uvod:UV.novac,z:puta_(4,Z.nov("vise",5))},
   {ime:"Broji",ic:()=>KM(2),z:puta_(5,Z.nov("koliko",5))},
   provj(Z.nov("vise",5),Z.nov("koliko",5),Z.nov("koliko",5),Z.nov("vise",5),Z.nov("koliko",5)),
   {ime:"Do 10",ic:()=>KM(5),uvod:UV.pet,z:puta_(5,Z.nov("koliko",10))},
@@ -152,7 +152,7 @@ function radiKorak(id,i,nat){const s=STAZE[id],q=s.koraci[i],zad=[...q.z],R=zad.
  noviK("korak",{v:s.v,runda:x=>zad[x.r](x)},10,R,{});let dod=0;
  Object.assign(K,{ispit:!!q.p,oper:OPER[id]||id,dalje(){if(!K.prvi&&!q.p&&dod<2){dod++;zad.push(zad[K.r]);K.R++;$(".nap").insertAdjacentHTML("beforeend",pip())}K.r++;if(K.r>=K.R)return krajKoraka(id,i,K,nat);K.runda()}});
  if(!q.p)return K.runda();const ja=K;$("#pl").innerHTML=`<div class="kart prvk">${ik("diploma")}<h2>Provjera</h2><p>${R} zadataka, najviše 1 greška.</p><button class="dug zel vel">Počni</button></div>`;$(".pit").innerHTML=brojko({kapa:"diplomska"});Zvuk.reci("st_prov");$("#pl .dug").onclick=()=>{Zvuk.sfx("klik");if(ja===K&&ja.ziv())K.runda()}}
-function krajKoraka(id,i,k,nat){const s=STAZE[id],q=s.koraci[i],ok=q.p?k.R-k.zar<=1:k.zar>=Math.ceil(k.R0/2),prvi=ok&&stD(id)<=i,j=ok?prvi?(q.p?8:5):2:0;if(prvi)D.st[id]=i+1;const cijela=prvi&&stGotova(id);spremi();if(j)dajJabuka(j);if(ok)konfete(q.p?44:30);Zvuk.sfx(ok?"kraj":"hop");
+function krajKoraka(id,i,k,nat){const s=STAZE[id],q=s.koraci[i],ok=q.p?k.R-k.zar<=1:k.zar>=k.R*.7,prvi=ok&&stD(id)<=i,j=ok?prvi?(q.p?8:5):2:0;if(prvi)D.st[id]=i+1;const cijela=prvi&&stGotova(id);spremi();if(j)dajJabuka(j);if(ok)konfete(q.p?44:30);Zvuk.sfx(ok?"kraj":"hop");
  const e=prozor(`${brojko({mood:ok?"slavi":"misli",jabuke:j,kapa:cijela?"kruna":D.kapa})}<h2>${!ok?"Hajde još jednom, polako!":cijela?`${s.ime}: cijela staza je završena!`:q.p&&prvi?"Provjera je položena!":"Bravo!"}</h2>${j?`<div class="dobio">${slika("jabuka").repeat(j)}</div>`:""}<p>${ok?`+${j} ${mnozina(j,NAZIVI.jabuka)}${q.p&&prvi?". Otvorena je slobodna igra!":""}`:q.p?`Tačno: <b>${k.zar} od ${k.R}</b>. Vježbaj korake, pa probaj opet.`:"Prvo poslušaj, pa razmisli."}</p><div class="tipke"><button class="dug" data-a="van">${ik(UPUTU?"put":"mapa")}${UPUTU&&(ok||q.p)?"Dalje":"Staza"}</button>${UPUTU&&ok?"":ok?cijela||i+1>=s.koraci.length?`<button class="dug zel" data-a="igra">Igraj</button>`:`<button class="dug zel" data-a="sl">Sljedeći korak</button>`:`<button class="dug zel" data-a="op">Još jednom</button>`}</div>`);
  klik(e,"[data-a=van]",()=>UPUTU&&(ok||q.p)?putDalje():odmor()||nat());klik(e,"[data-a=sl]",()=>odmor()||vKorak(id,i+1));klik(e,"[data-a=op]",()=>odmor()||vKorak(id,i));klik(e,"[data-a=igra]",()=>odmor()||slobodno(id));Zvuk.reci(!ok?"isp_ne":q.p&&prvi?"st_dio":prvi?"st_novo":"kraj")}
 // današnji put: sljedeći korak staze, a kad je staza gotova slobodna igra
