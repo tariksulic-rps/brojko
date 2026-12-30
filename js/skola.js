@@ -44,8 +44,8 @@ const satSvg=(tot,cilj)=>{const a=(i,r)=>[110+r*Math.sin(i*Math.PI/6),110-r*Math
 const vrT=t=>`${(t/60|0)||12}:${String(t%60).padStart(2,"0")}`; // t je 0..719 minuta
 const vrR=t=>{const h=(t/60|0)||12,m=t%60;return !m?`${h} ${h===1?"sat":h<5?"sata":"sati"}`:m===30?`pola ${h%12+1}`:`${h} i ${m}`};
 const vrG=t=>{const h=(t/60|0)||12,m=t%60;return !m?["s"+h]:m===30?["sp"+(h%12+1)]:["s"+h,"m"+m]};
-IGRE.sat={ime:"Koliko je sati?",kr:"Sat",v:"skola",ik:"sat",runda(k){const m=k.max,h=m===5?1+sl(5):1+sl(12),mi=m<=10?0:m===20?(sl(3)?30:0):sl(5)?5*(1+sl(11)):0,t=(h%12)*60+mi;k.tr="";if(k.zadnje===t)return IGRE.sat.runda(k);k.zadnje=t;
- if(k.r%2===0){k.pit("Koliko je sati?",["s_koliko"]);const e=kut_("sto bijelo",satSvg(t)),f=kut_("ops slo txt");k.pl.append(e,f);
+IGRE.sat={ime:"Koliko je sati?",kr:"Sat",v:"skola",ik:"sat",runda(k){const m=k.max,h=k.satovi?k.satovi[0]:m===5?1+sl(5):1+sl(12),mi=m<=10?0:k.vrste?izb(k.vrste):m===20?(sl(3)?30:0):sl(5)?5*(1+sl(11)):0,t=(h%12)*60+mi;k.tr="";if(k.zadnje===t&&!k.satovi)return IGRE.sat.runda(k);k.zadnje=t;k.satovi=null;
+ if(k.nac?k.nac==="citaj":k.r%2===0){k.pit("Koliko je sati?",["s_koliko"]);const e=kut_("sto bijelo",satSvg(t)),f=kut_("ops slo txt");k.pl.append(e,f);
   const N=x=>(x+1440)%720,kand=m<=10?[t+60,t-60,t+120,t+180]:m===20?[t+30,t-30,t+60,t-60]:[(mi/5%12)*60+(h%12)*5,t+60,t-60,t+10,t-15],s=[t];for(const x of mij(kand).map(N))if(s.length<kolikoOpcija()&&!s.includes(x)&&(m!==5||(x/60>=1&&x/60<=6)))s.push(x);
   return biraj(k,f,mij(s).map(x=>({h:`${vrT(x)}${m>10?`<small>${vrR(x)}</small>`:""}`,ok:x===t})),{oper:"sat",ids:vrG(t)})}
  // namjesti kazaljke
@@ -122,8 +122,8 @@ const PRICE=[[
  ["Sedam vaza ima ukupno četrdeset dva cvijeta. U svakoj je jednako. Koliko je cvjetova u jednoj vazi?",42,"÷",7,"cvijet"],
  ["Vjeverica ima trideset osam žirova. Našla je još dvadeset dva. Koliko žirova ima sada?",38,"+",22,"zir"]]];
 const RAC={"+":(a,b)=>a+b,"−":(a,b)=>a-b,"×":(a,b)=>a*b,"÷":(a,b)=>a/b},ZNG={"+":"plus","−":"minus","×":"puta","÷":"dijeli"};
-IGRE.prica={ime:"Priče sa brojevima",kr:"Priče",v:"skola",ik:"prica",runde:()=>5,start(k){const nv=D.nivo,L=PRICE[nv].length;D.pr=D.pr||{};const od=D.pr[nv]||0;k.sp=mij(Array.from({length:5},(_,i)=>(od+i)%L));D.pr[nv]=(od+5)%L;spremi();k.runda()},
- runda(k){const nv=D.nivo,i=k.sp[k.r],[tx,a,z,b,o]=PRICE[nv][i],t=RAC[z](a,b);k.tr="";k.pit(`<span class="prica">${tx}</span>`,[`pr${nv}_${i}`]);const e=kut_("sto");k.pl.append(e);
+IGRE.prica={ime:"Priče sa brojevima",kr:"Priče",v:"skola",ik:"prica",runde:()=>5,start(k){const nv=k.nv=SVJ.findIndex(s=>s.max===k.max),L=PRICE[nv].length;D.pr=D.pr||{};const od=D.pr[nv]||0;k.sp=mij(Array.from({length:5},(_,i)=>(od+i)%L));D.pr[nv]=(od+5)%L;spremi();k.runda()},
+ runda(k){const nv=k.nv??D.nivo,i=k.sp[k.r],[tx,a,z,b,o]=PRICE[nv][i],t=RAC[z](a,b);k.tr="";k.pit(`<span class="prica">${tx}</span>`,[`pr${nv}_${i}`]);const e=kut_("sto");k.pl.append(e);
  if(z==="+"){e.classList.add("zbr");const G=(n,c="")=>`<div class="grp ${c}">${n<=10&&nv<3?kolG(n,o):kolicina(n,o,nv===3)}</div>`;e.innerHTML=G(a)+G(b,"dolazi");if(nv<3)brojanjeDodirom(e)}
  else if(z==="−"&&nv<3){e.classList.add("bijelo");e.innerHTML=kolG(a,o);const l=$$(".ob",e);l.slice(a-b).forEach((x,j)=>setTimeout(()=>x.classList.add("otisli"),2600+j*180));let c=0;l.slice(0,a-b).forEach(x=>x.onclick=()=>{if(x.dataset.b)return;x.dataset.b=1;c++;x.style.opacity=.5;Zvuk.sfx("broji",c-1);Zvuk.reci("n"+c)})}
  else if(z==="−"){e.classList.add("bijelo");e.innerHTML=kolicina(a,o,true);$$("rect",e).reverse().slice(0,b).forEach((x,j)=>setTimeout(()=>{x.setAttribute("fill-opacity",".12");x.setAttribute("stroke-opacity",".25")},2600+j*22))}

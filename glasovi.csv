@@ -397,3 +397,53 @@ skriv_nije.mp3,Tu nije! Traži dalje!
 skriv_evo.mp3,"Tu si! Bravo, našli smo se!"
 skriv_malo.mp3,Ovdje se nema gdje sakriti. Kupi još koju stvar!
 puna.mp3,Soba je puna. Nešto smo spremili u ostavu.
+st_idemo.mp3,Idemo korak po korak!
+st_zak.mp3,Ovaj korak još spava. Prvo završi korak prije njega!
+st_igra.mp3,Slobodna igra se otvara poslije provjere!
+st_prov.mp3,Ovo je provjera! Slušaj pažljivo i pokaži šta znaš!
+st_novo.mp3,Bravo! Otvoren je novi korak!
+st_dio.mp3,Provjera je položena! Sad se možeš i slobodno igrati!
+sk_sat.mp3,"Ovo je sat. Na njemu su brojevi od jedan do dvanaest. Ima dvije kazaljke, kratku i dugu."
+sk_fali.mp3,Koji broj fali na satu?
+sk_kratka.mp3,Ovo je kratka crvena kazaljka. Ona je spora i pokazuje sate.
+sk_nakoji.mp3,Na koji broj pokazuje kratka kazaljka?
+sk_pomjeri.mp3,Pomjeri kratku crvenu kazaljku na broj
+sk_duga.mp3,Ovo je duga plava kazaljka. Ona je brza i pokazuje minute.
+sk_puni.mp3,"Kad je duga kazaljka gore, na broju dvanaest, to je puni sat. Sad su tačno tri sata!"
+sk_koja_s.mp3,Koja kazaljka pokazuje sate?
+sk_koja_m.mp3,Koja kazaljka pokazuje minute?
+sk_gdjepuni.mp3,"Na kojem satu je duga kazaljka gore, na broju dvanaest?"
+sk_gdjepola.mp3,"Na kojem satu je duga kazaljka dolje, na broju šest?"
+sk_koji.mp3,Koji sat pokazuje ovo vrijeme?
+sd0.mp3,U sedam sati ustajemo. Koji sat pokazuje sedam sati?
+sd1.mp3,U devet sati smo u vrtiću. Koji sat pokazuje devet sati?
+sd2.mp3,U jedan sat ručamo. Koji sat pokazuje jedan sat?
+sd3.mp3,U četiri sata idemo u park. Koji sat pokazuje četiri sata?
+sd4.mp3,U osam sati idemo na spavanje. Koji sat pokazuje osam sati?
+sk_pola1.mp3,"Duga kazaljka putuje od broja dvanaest do broja šest. To je pola kruga, pola sata."
+sk_pola2.mp3,Kratka kazaljka je na pola puta do broja tri. Zato kažemo: pola tri!
+sk_min.mp3,Od broja do broja duga kazaljka pređe pet minuta. Dodirni brojeve redom i broji sa mnom!
+sk_min2.mp3,Koliko minuta pokazuje duga kazaljka?
+oi_krug.mp3,Ovo je krug. Okrugao je i nema uglove.
+oi_kvadrat.mp3,Ovo je kvadrat. Ima četiri jednake stranice.
+oi_trougao.mp3,Ovo je trougao. Ima tri stranice.
+oi_pravougaonik.mp3,Ovo je pravougaonik. Ima dvije duže i dvije kraće stranice.
+oi_romb.mp3,Ovo je romb. Liči na papirnog zmaja.
+oi_petougao.mp3,Ovo je petougao. Ima pet stranica.
+oi_sestougao.mp3,"Ovo je šestougao. Ima šest stranica, kao pčelinje saće."
+oi_kugla.mp3,Ovo je kugla. Okrugla je kao lopta.
+oi_kocka.mp3,Ovo je kocka. Ista je kao kocka za igru.
+oi_valjak.mp3,Ovo je valjak. Liči na konzervu.
+oi_kupa.mp3,Ovo je kupa. Liči na kornet za sladoled.
+nk_1.mp3,Ovo je kovanica od jedne marke.
+nk_2.mp3,Ovo su dvije marke. Vrijede isto kao dvije kovanice od jedne marke.
+nk_5.mp3,Ovo je pet maraka. Vrijedi isto kao pet kovanica od jedne marke.
+nk_10.mp3,Ovo je deset maraka. Vrijedi isto kao dvije kovanice od pet maraka.
+nk_kusur.mp3,Igračka košta tri marke. Mi damo pet maraka. Dobijemo nazad dvije marke. To je kusur!
+nk_50.mp3,Ovo su novčanice od dvadeset i pedeset maraka.
+pk_plus.mp3,"Kad neko dođe, bude ih više. Zato sabiramo."
+pk_minus.mp3,"Kad neko ode, bude ih manje. Zato oduzimamo."
+rk_plus.mp3,"Plus znači da spajamo. Dvije jabuke i još jedna, to su tri jabuke!"
+rk_minus.mp3,"Minus znači da oduzimamo. Imamo tri jabuke, jedna ode, ostanu dvije!"
+rk_puta.mp3,"Puta znači da imamo jednake grupe. Dvije grupe po tri jabuke, to je šest jabuka!"
+rk_dijeli.mp3,"Dijeliti znači da svi dobiju jednako. Četiri jabuke za dva zeca, svaki dobije dvije!"
