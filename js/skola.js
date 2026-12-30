@@ -39,8 +39,8 @@ IGRE.oblici={ime:"Oblici",v:"skola",ik:"oblici",start(k){const m=k.max;k.vr=m===
 
 /* ================= SAT ================= */
 const satSvg=(tot,cilj)=>{const a=(i,r)=>[110+r*Math.sin(i*Math.PI/6),110-r*Math.cos(i*Math.PI/6)].map(v=>v.toFixed(1));return svg("0 0 220 220",sg(`<circle cx="110" cy="110" r="105" fill="#ffc93c"/><circle cx="110" cy="110" r="93" fill="#fff"/>`+Array.from({length:60},(_,i)=>{const p=a(i/5,91),q=a(i/5,i%5?86:82);return `<path d="M${p.join(" ")}L${q.join(" ")}" stroke-width="${i%5?1.5:4}"/>`}).join(""),4)+
- Array.from({length:12},(_,i)=>{const[x,y]=a(i+1,68);return `<text class="sb" data-h="${i+1}" x="${x}" y="${+y+9}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="26" fill="${BOJE[i%7]}">${i+1}</text>`}).join("")+
- sg(`<g class="kzm" transform="rotate(${tot%60*6} 110 110)"><path d="M110 122V34" stroke-width="11"/><path d="M110 122V34" stroke="#2f7de1" stroke-width="6"/></g><g class="kzh" transform="rotate(${tot/2} 110 110)"><path d="M110 122V66" stroke-width="16"/><path d="M110 122V66" stroke="#f2564d" stroke-width="10"/></g><circle cx="110" cy="110" r="8" fill="${INK}"/>`,3),"satv")};
+ sg(`<g class="kzm" transform="rotate(${tot%60*6} 110 110)"><path d="M110 122V34" stroke-width="11"/><path d="M110 122V34" stroke="#2f7de1" stroke-width="6"/></g><g class="kzh" transform="rotate(${tot/2} 110 110)"><path d="M110 122V66" stroke-width="16"/><path d="M110 122V66" stroke="#f2564d" stroke-width="10"/></g><circle cx="110" cy="110" r="8" fill="${INK}"/>`,3)+
+ Array.from({length:12},(_,i)=>{const[x,y]=a(i+1,68);return `<text class="sb" data-h="${i+1}" x="${x}" y="${+y+9}" text-anchor="middle" font-family="Baloo" font-weight="800" font-size="26" fill="${BOJE[i%7]}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${i+1}</text>`}).join(""),"satv")};
 const vrT=t=>`${(t/60|0)||12}:${String(t%60).padStart(2,"0")}`; // t je 0..719 minuta
 const vrR=t=>{const h=(t/60|0)||12,m=t%60;return !m?`${h} ${h===1?"sat":h<5?"sata":"sati"}`:m===30?`pola ${h%12+1}`:`${h} i ${m}`};
 const vrG=t=>{const h=(t/60|0)||12,m=t%60;return !m?["s"+h]:m===30?["sp"+(h%12+1)]:["s"+h,"m"+m]};

@@ -32,8 +32,9 @@ Object.assign(STV.bazen,{sj2:[[84,86],[196,86]]});Object.assign(STV.trampolina,{
 Object.assign(STV.krevet,{l:[30,302],u:[6,556]});Object.assign(STV.konjic,{l:[410,388],u:[22,726]});Object.assign(STV.kockice,{l:[612,490],u:[320,826]});Object.assign(STV.zvjezdice,{l:[846,462],u:[544,740]});
 Object.assign(STV.gramofon,{l:[10,376],u:[500,664]});Object.assign(STV.sator,{l:[790,176],u:[24,440]});Object.assign(STV.ljuljaska,{l:[262,120],u:[318,366]});Object.assign(STV.cvijece,{l:[880,478],u:[510,826]});
 Object.assign(STV.biljka,{l:[908,392],u:[546,744]});Object.assign(STV.sto,{l:[630,400]});
-// uspravno dvorište: ug = [x, koliko duboko u travi stoji (0 uz ogradu, 1 na dnu)], pa se stvari rašire po cijeloj travi
+// dvorište: ug (uspravno) i lg (položeno) = [x, koliko duboko u travi stoji (0 uz ogradu, 1 na dnu)], pa se stvari rašire po cijeloj travi
 Object.entries({ljuljaska:[372,.02],sator:[176,.04],mreza:[300,.12],pjescanik:[12,.4],lopta:[560,.36],klackalica:[306,.66],cvijece:[40,.67],bazen:[12,1],trampolina:[362,1]}).forEach(([n,m])=>STV[n].ug=m);
+Object.entries({ljuljaska:[500,.02],sator:[770,.05],mreza:[420,.1],pjescanik:[728,.44],lopta:[330,.45],klackalica:[330,1],cvijece:[196,.4],bazen:[14,1],trampolina:[704,1]}).forEach(([n,m])=>STV[n].lg=m);
 SOBE.push(["Kupatilo","kupatilo"]);
 Object.assign(IK,{
  kupatilo:`<path d="M6 32H58C58 50 50 54 42 54H22C14 54 6 50 6 32Z" fill="#fff"/><path d="M12 32V14C12 4 26 4 26 14"/><path d="M18 54L14 60M46 54L50 60"/><circle cx="36" cy="22" r="6" fill="#8ecbff"/><circle cx="48" cy="14" r="5" fill="#8ecbff"/>`,

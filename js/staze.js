@@ -18,8 +18,8 @@ const DAN=[[7,"ustajemo",`<path d="M8 84H92" /><circle cx="50" cy="62" r="24" fi
 const Z={
  fali(k){const h=noviSat(k);k.pit("Koji broj fali na satu?",["sk_fali"]);const e=el_(k,satK(0,"bezk")),x=$(`.sb[data-h="${h}"]`,e);x.textContent="?";x.classList.add("sjaj");x.setAttribute("fill","#f2564d");odgovori(k,h,opcije(h,1,12,3),{oper:"sat",n:null,ids:["n"+h],poslije:async()=>{x.textContent=h}})},
  naKoji(k){const h=noviSat(k);k.pit("Na koji broj pokazuje kratka kazaljka?",["sk_nakoji"]);el_(k,satK(dan_(h),"bezm"));odgovori(k,h,opcije(h,1,12,3),{oper:"sat",n:null,ids:["n"+h]})},
- pomjeri(k){k.max=10;k.nac="namjesti";k.satovi=[noviSat(k)];IGRE.sat.runda(k);const h=k.satovi[0];$(".satv",k.pl).classList.add("bezm");k.pit(`Pomjeri kratku kazaljku na broj <b>${h}</b>!`,["sk_pomjeri","n"+h])},
- koja:m=>k=>{k.pit(`Koja kazaljka pokazuje <b>${m?"minute":"sate"}</b>?`,[m?"sk_koja_m":"sk_koja_s"]);slikeIzbor(k,mij([0,1]).map(x=>({h:kazaljka(x),ok:x===m,a:x?"duga plava":"kratka crvena"})),{oper:"sat"})},
+ pomjeri(k){k.max=10;k.nac="namjesti";const h=noviSat(k);k.satovi=[h];IGRE.sat.runda(k);$(".satv",k.pl).classList.add("bezm");k.pit(`Pomjeri kratku kazaljku na broj <b>${h}</b>!`,["sk_pomjeri","n"+h])},
+ koja:m=>k=>{k.pit(`Koja kazaljka pokazuje <b class="${m?"pla_":"crv_"}">${m?"minute":"sate"}</b>?`,[m?"sk_koja_m":"sk_koja_s"]);slikeIzbor(k,mij([0,1]).map(x=>({h:kazaljka(x),ok:x===m,a:x?"duga plava":"kratka crvena"})),{oper:"sat"})},
  gdjePuni(k){const L=mij([1,2,3,4,5,7,8,9,10,11]);k.pit("Gdje je duga kazaljka gore, na <b>12</b>?",["sk_gdjepuni"]);satovi(k,[[dan_(L[0]),true],[dan_(L[1])+30,false],[dan_(L[2])+izb([15,20,40]),false]])},
  gdjePola(k){const L=mij([1,2,3,4,7,8,9,10,11]);k.pit("Gdje je duga kazaljka dole, na <b>6</b>?",["sk_gdjepola"]);satovi(k,[[dan_(L[0])+30,true],[dan_(L[1]),false],[dan_(L[2])+izb([10,15,45]),false]])},
  kojiSat(k){const h=noviSat(k),L=mij([1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x!==h));k.pit(`Koji sat pokazuje <b>${vrR(dan_(h))}</b>?`,["sk_koji","s"+h]);satovi(k,[[dan_(h),true],[dan_(L[0]),false],[dan_(L[1]),false]])},
@@ -45,7 +45,7 @@ const red_=(o,n,c="")=>`<div class="ured ${c}">${slika(o).repeat(n)}</div>`,zn_=
 const UV={
  sat:[["Ovo je sat. Ima brojeve od 1 do 12 i dvije kazaljke.",["sk_sat"],()=>satK(600)]],
  kratka:[["Ovo je <b class=\"crv_\">kratka</b> kazaljka. Spora je i pokazuje <b>sate</b>.",["sk_kratka"],()=>satK(0,"bezm"),async e=>{const s=$(".satv",e);await vozi(s,0,180,3800)}]],
- duga:[["Ovo je <b class=\"pla_\">duga</b> kazaljka. Brza je i pokazuje <b>minute</b>.",["sk_duga"],()=>satK(0,"bezh"),e=>vozi($(".satv",e),0,60,3800)],["Duga je gore, na 12. To je puni sat: <b>3 sata</b>!",["sk_puni"],()=>satK(120),e=>vozi($(".satv",e),120,180,2600)]],
+ duga:[["Ovo je <b class=\"pla_\">duga</b> kazaljka. Brza je i pokazuje <b class=\"pla_\">minute</b>.",["sk_duga"],()=>satK(0,"bezh"),e=>vozi($(".satv",e),0,60,3800)],["Duga je gore, na 12. To je puni sat: <b>3 sata</b>!",["sk_puni"],()=>satK(120),e=>vozi($(".satv",e),120,180,2600)]],
  pola:[["Duga ide od 12 do 6. To je <b>pola sata</b>.",["sk_pola1"],()=>satK(120),e=>vozi($(".satv",e),120,150,3600)],["Kratka je na pola puta do 3. Kažemo: <b>pola 3</b>!",["sk_pola2"],()=>satK(150)]],
  oblici:[uObl("krug","Ovo je <b>krug</b>. Okrugao je i nema uglove."),uObl("kvadrat","Ovo je <b>kvadrat</b>. Ima četiri jednake stranice."),uObl("trougao","Ovo je <b>trougao</b>. Ima tri stranice."),uObl("pravougaonik","Ovo je <b>pravougaonik</b>. Ima dvije duže i dvije kraće stranice.")],
  oblici2:[uObl("romb","Ovo je <b>romb</b>. Liči na papirnog zmaja."),uObl("petougao","Ovo je <b>petougao</b>. Ima pet stranica."),uObl("sestougao","Ovo je <b>šestougao</b>. Ima šest stranica, kao pčelinje saće.")],
